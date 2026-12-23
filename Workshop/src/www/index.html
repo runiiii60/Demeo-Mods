@@ -783,7 +783,10 @@ let NOTES = null;             // lazy notes
 const API = {dl: null, db: null, sample: null, desk: null, fs: false};
 function srcLabel(r){return r.source==='HouseRules'?(r.revolutions?'Revolutions (HouseRules)':'HouseRules d\'origine'):r.source;}
 const SRC = {'HouseRules':'HouseRules / Revolutions','AscendedRules.dll':'AscendedRules (partagée)','AdvancedBoardSync.BIE.dll':'AscendedRules.dll 0.9.13 (board sync)'};
-const DEFAULT_GAME = 'C:\\Program Files\\Oculus\\Software\\Software\\resolution-games-demeo\\demeorift_release';
+/* the same page runs in the Windows app and in the macOS app: only the paths differ */
+const MAC=!!(window.claude&&window.claude.mac),SEP=MAC?'/':'\\',MAC_GAME='~/Library/Application Support/Steam/steamapps/common/Demeo';
+const USUAL_LOG=MAC?'~/Library/Logs/Resolution Games/Demeo/Player.log':'~/AppData/LocalLow/Resolution Games/Demeo/Player.log';
+const DEFAULT_GAME = MAC?MAC_GAME:'C:\\Program Files\\Oculus\\Software\\Software\\resolution-games-demeo\\demeorift_release';
 let toastT;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2800);}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -791,9 +794,9 @@ function load(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null
 function clean(s){return String(s||'').replace(/<[^>]+>/g,'').trim().split('\n')[0].trim()}
 function gameDir(){return (load('dm-gamedir')||DEFAULT_GAME).replace(/[\\/]+$/,'');}
 /* Folders set in the Settings tab; empty = deduced from the game folder. */
-function houseRulesDir(){return (load('dm-hrdir')||gameDir()+'\\HouseRules').replace(/[\\/]+$/,'');}
-function bepinexDir(){return (load('dm-bepdir')||gameDir()+'\\BepInEx').replace(/[\\/]+$/,'');}
-function playerLogPath(){return load('dm-unitylog')||'~/AppData/LocalLow/Resolution Games/Demeo/Player.log';}
+function houseRulesDir(){return (load('dm-hrdir')||gameDir()+SEP+'HouseRules').replace(/[\\/]+$/,'');}
+function bepinexDir(){return (load('dm-bepdir')||gameDir()+SEP+'BepInEx').replace(/[\\/]+$/,'');}
+function playerLogPath(){return load('dm-unitylog')||USUAL_LOG;}
 function showDialog(html){$('#dlg-body').innerHTML=html;const d=$('#dlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}
 $('#dlg-close').addEventListener('click',()=>$('#dlg').close());
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){showDialog('<p>Copie bloquée par le navigateur : sélectionne le texte ci-dessous.</p><textarea class="cfg" rows="16" style="width:100%">'+esc(t)+'</textarea>')}}
@@ -990,7 +993,7 @@ function folderHint(msg,onForce){
   const f=$('#fh-force');if(f)f.onclick=()=>{$('#dlg').close();onForce();};
 }
 async function installRuleset(rs,fileName,quiet,force){
-  const name=fileName||fileNameFor(rs), dir=houseRulesDir(), path=dir+'\\'+name;
+  const name=fileName||fileNameFor(rs), dir=houseRulesDir(), path=dir+SEP+name;
   if(API.fs){
     try{
       if(!(await API.desk.fs.exists(dir))){const m=L('Dossier HouseRules introuvable : ','HouseRules folder not found: ')+dir;if(!quiet)folderHint(esc(m)+'.');else throw new Error(m+L(' — vérifie l\'onglet Paramètres sur le PC',' — check the Settings tab on the PC'));return {ok:false,error:m};}
@@ -998,9 +1001,9 @@ async function installRuleset(rs,fileName,quiet,force){
         return await new Promise(res=>{folderHint(esc(L('Le dossier HouseRules existe, mais BepInEx est introuvable (','The HouseRules folder exists, but BepInEx was not found ('))+'<code>'+esc(bepinexDir())+'</code>'+esc(L(') : ce n\'est peut-être pas le dossier du jeu, et le mode ne serait pas chargé.','): it may not be the game folder, and the mode would not be loaded.')),async()=>res(await installRuleset(rs,fileName,quiet,true)));});}
       let backup='';
       if(!(AUTOSAVING&&AS.backed.has(path))&&await API.desk.fs.exists(path)){
-        const bdir=dir+'\\_backup_atelier';await API.desk.fs.mkdir(bdir,{recursive:true});
+        const bdir=dir+SEP+'_backup_atelier';await API.desk.fs.mkdir(bdir,{recursive:true});
         const stamp=new Date().toISOString().replace(/[:T]/g,'-').slice(0,19);
-        backup=bdir+'\\'+name.replace(/\.json$/,'').replace(/\\/g,' - ')+'_'+stamp+'.json';
+        backup=bdir+SEP+name.replace(/\.json$/,'').replace(/[\\/]/g,' - ')+'_'+stamp+'.json';
         await API.desk.fs.copyFile(path,backup);
       }
       await API.desk.fs.writeFile(path,rulesetJson(rs),'utf8');
@@ -1044,7 +1047,7 @@ async function processExports(){ // côté PC
     let upd;
     // never overwrite a newer file: skip a send older than the file now in HouseRules, or superseded by a newer send of the same file
     const newer=Object.values(EXP.docs).some(x=>x.id!==d.id&&x.file===d.file&&x.status==='pending'&&x.at>d.at);
-    let fileTime=0;try{const pth=houseRulesDir()+'\\'+d.file;if(await API.desk.fs.exists(pth))fileTime=(await API.desk.fs.stat(pth)).mtimeMs;}catch(e){}
+    let fileTime=0;try{const pth=houseRulesDir()+SEP+d.file;if(await API.desk.fs.exists(pth))fileTime=(await API.desk.fs.stat(pth)).mtimeMs;}catch(e){}
     if(newer||fileTime>Date.parse(d.at)){
       try{await API.db.collection('exports').doc(d.id).update({status:'error',error:newer?'remplacé par un envoi plus récent':'ignoré : le fichier dans HouseRules est plus récent que cet envoi',json:'',doneAt:new Date().toISOString()});}catch(e){}
       continue;}
@@ -1342,8 +1345,8 @@ function visualHtml(rs){
 /* the two DLLs the generator can ask for: AscendedRules.dll (its rules) and AdvancedBoardSync.BIE.dll (board sync) */
 const DLLS={ascended:{file:'AscendedRules.dll',re:/^AscendedRules.*\.dll$/i,log:/^AscendedRules\b/,pc:'dll',key:'dm-hasdll'},sync:{file:'AscendedRules.dll 0.9.13',re:/^(AdvancedBoardSync|AscendedRules).*\.dll$/i,log:/^(AdvancedBoardSync|AscendedRules)\b/,pc:'abs',key:'dm-hasabs'}};
 async function dllStatus(which){const D=DLLS[which||'ascended'];
-  if(API.fs){try{const root=bepinexDir()+'\\plugins';if(await API.desk.fs.exists(root)){
-    const find=async(dir,depth)=>{const ents=await API.desk.fs.readdir(dir);for(const e of ents){if(e.isFile&&D.re.test(e.name))return true;if(!e.isFile&&depth<2&&await find(dir+'\\'+e.name,depth+1).catch(()=>false))return true;}return false;};
+  if(API.fs){try{const root=bepinexDir()+SEP+'plugins';if(await API.desk.fs.exists(root)){
+    const find=async(dir,depth)=>{const ents=await API.desk.fs.readdir(dir);for(const e of ents){if(e.isFile&&D.re.test(e.name))return true;if(!e.isFile&&depth<2&&await find(dir+SEP+e.name,depth+1).catch(()=>false))return true;}return false;};
     return (await find(root,0))?'yes':'no';}}catch(e){}}
   if(typeof EXP!=='undefined'&&EXP.pc&&(EXP.pc[D.pc]==='yes'||EXP.pc[D.pc]==='no'))return EXP.pc[D.pc]; // seen by the Windows app in the BepInEx folder of the Settings
   const pl=[];(typeof LOGS!=='undefined'?LOGS:[]).forEach(x=>{if(x.res&&x.res.plugins)pl.push(...x.res.plugins);});
@@ -1356,12 +1359,12 @@ function dllGate(which){const D=DLLS[which||'ascended'],F=D.file;
     const st=await dllStatus(which);if(st==='yes')return res(true);
     const no=st==='no';
     if(which==='sync'){showDialog(`<h3 style="margin:0 0 8px">${no?L('Ce mode ne fonctionnera pas avec le board sync','This mode will not work with board sync'):L(F+' est-il installé ?','Is '+F+' installed?')}</h3>
-      <p>${no?L('La case « Board sync » ajoute la règle AdvancedBoardSync, et '+F+' n\'est pas installé dans ton jeu (dossier BepInEx\\plugins). Sans lui, HouseRules refuserait tout le mode : décoche « Board sync » ou installe le DLL.','The “Board sync” box adds the AdvancedBoardSync rule, and '+F+' is not installed in your game (BepInEx\\plugins folder). Without it, HouseRules would refuse the whole mode: untick “Board sync” or install the DLL.'):L('La case « Board sync » ajoute la règle AdvancedBoardSync. L\'atelier ne peut pas vérifier ton dossier du jeu ici : sans '+F+', HouseRules refuserait tout le mode.','The “Board sync” box adds the AdvancedBoardSync rule. The workshop cannot check your game folder here: without '+F+', HouseRules would refuse the whole mode.')}</p>
+      <p>${no?L('La case « Board sync » ajoute la règle AdvancedBoardSync, et '+F+' n\'est pas installé dans ton jeu (dossier BepInEx'+SEP+'plugins). Sans lui, HouseRules refuserait tout le mode : décoche « Board sync » ou installe le DLL.','The “Board sync” box adds the AdvancedBoardSync rule, and '+F+' is not installed in your game (BepInEx'+SEP+'plugins folder). Without it, HouseRules would refuse the whole mode: untick “Board sync” or install the DLL.'):L('La case « Board sync » ajoute la règle AdvancedBoardSync. L\'atelier ne peut pas vérifier ton dossier du jeu ici : sans '+F+', HouseRules refuserait tout le mode.','The “Board sync” box adds the AdvancedBoardSync rule. The workshop cannot check your game folder here: without '+F+', HouseRules would refuse the whole mode.')}</p>
       <div class="row" style="margin-top:10px">${no?'':`<button class="btn main" id="dll-yes">${L('J\'ai le DLL, générer','I have the DLL, generate')}</button>`}<button class="btn${no?' main':''}" id="dll-no">${L('Générer sans board sync','Generate without board sync')}</button><button class="btn" id="dll-cancel">${L('Annuler','Cancel')}</button></div>`);
       const done=v=>{$('#dlg').close();res(v);};const y=$('#dll-yes');if(y)y.onclick=()=>{store(D.key,true);done(true);};
       $('#dll-no').onclick=()=>done(false);$('#dll-cancel').onclick=()=>done(null);return;}
     showDialog(`<h3 style="margin:0 0 8px">${no?L('Impossible de générer ce mode','This mode cannot be generated'):L('AscendedRules.dll est-il installé ?','Is AscendedRules.dll installed?')}</h3>
-      <p>${no?L('Il utiliserait des règles de AscendedRules.dll, et ce DLL n\'est pas installé dans ton jeu (dossier BepInEx\\plugins). Sans lui, HouseRules refuserait le mode.','It would use AscendedRules.dll rules, and this DLL is not installed in your game (BepInEx\\plugins folder). Without it, HouseRules would refuse the mode.'):L('Ce mode utiliserait des règles de AscendedRules.dll. L\'atelier ne peut pas vérifier ton dossier du jeu ici : sans le DLL, HouseRules refuserait le mode.','This mode would use AscendedRules.dll rules. The workshop cannot check your game folder here: without the DLL, HouseRules would refuse the mode.')}</p>
+      <p>${no?L('Il utiliserait des règles de AscendedRules.dll, et ce DLL n\'est pas installé dans ton jeu (dossier BepInEx'+SEP+'plugins). Sans lui, HouseRules refuserait le mode.','It would use AscendedRules.dll rules, and this DLL is not installed in your game (BepInEx'+SEP+'plugins folder). Without it, HouseRules would refuse the mode.'):L('Ce mode utiliserait des règles de AscendedRules.dll. L\'atelier ne peut pas vérifier ton dossier du jeu ici : sans le DLL, HouseRules refuserait le mode.','This mode would use AscendedRules.dll rules. The workshop cannot check your game folder here: without the DLL, HouseRules would refuse the mode.')}</p>
       <div class="row" style="margin-top:10px">${no?'':`<button class="btn main" id="dll-yes">${L('J\'ai le DLL, générer','I have the DLL, generate')}</button>`}<button class="btn${no?' main':''}" id="dll-no">${L('Générer sans le DLL','Generate without the DLL')}</button><button class="btn" id="dll-cancel">${L('Annuler','Cancel')}</button></div>`);
     const done=v=>{$('#dlg').close();res(v);};
     const y=$('#dll-yes');if(y)y.onclick=()=>{store('dm-hasdll',true);done(true);};
@@ -1371,7 +1374,7 @@ function dllGate(which){const D=DLLS[which||'ascended'],F=D.file;
 }
 
 /* ---------- Settings tab: where the game, HouseRules and BepInEx are on this computer ---------- */
-const GAME_PRESETS=[['Meta / Oculus','C:\\Program Files\\Oculus\\Software\\Software\\resolution-games-demeo\\demeorift_release'],['Steam','C:\\Program Files (x86)\\Steam\\steamapps\\common\\Demeo']];
+const GAME_PRESETS=MAC?[['Steam',MAC_GAME]]:[['Meta / Oculus','C:\\Program Files\\Oculus\\Software\\Software\\resolution-games-demeo\\demeorift_release'],['Steam','C:\\Program Files (x86)\\Steam\\steamapps\\common\\Demeo']];
 function renderSettings(){
   const box=$('#p-body');if(!box)return;
   const hr=load('dm-hrdir')||'',bp=load('dm-bepdir')||'',ul=load('dm-unitylog')||'';
@@ -1383,11 +1386,11 @@ function renderSettings(){
     <input type="text" id="p-game" value="${esc(gameDir())}" data-noi18n>
     <div class="row" style="margin-top:6px">${GAME_PRESETS.map(([n,p],i)=>`<button class="btn sm" data-preset="${i}">${esc(n)}</button>`).join('')}</div>
     <label class="f" for="p-hr">${L('Dossier HouseRules (vide = dans le dossier du jeu)','HouseRules folder (empty = inside the game folder)')}</label>
-    <input type="text" id="p-hr" value="${esc(hr)}" placeholder="${esc(gameDir()+'\\HouseRules')}" data-noi18n>
+    <input type="text" id="p-hr" value="${esc(hr)}" placeholder="${esc(gameDir()+SEP+'HouseRules')}" data-noi18n>
     <label class="f" for="p-bep">${L('Dossier BepInEx (vide = dans le dossier du jeu)','BepInEx folder (empty = inside the game folder)')}</label>
-    <input type="text" id="p-bep" value="${esc(bp)}" placeholder="${esc(gameDir()+'\\BepInEx')}" data-noi18n>
+    <input type="text" id="p-bep" value="${esc(bp)}" placeholder="${esc(gameDir()+SEP+'BepInEx')}" data-noi18n>
     <label class="f" for="p-ul">${L('Fichier Player.log (vide = emplacement habituel)','Player.log file (empty = usual location)')}</label>
-    <input type="text" id="p-ul" value="${esc(ul)}" placeholder="~/AppData/LocalLow/Resolution Games/Demeo/Player.log" data-noi18n>
+    <input type="text" id="p-ul" value="${esc(ul)}" placeholder="${USUAL_LOG}" data-noi18n>
     <div class="row" style="margin-top:12px"><button class="btn main" id="p-save">${L('Enregistrer','Save')}</button>${API.fs?`<button class="btn" id="p-check">${L('Vérifier les dossiers','Check the folders')}</button>`:''}<button class="btn" id="p-reset">${L('Valeurs par défaut','Defaults')}</button></div>
     <div id="p-check-out"></div>
     ${pc&&pc.dir?`<p class="note" style="margin:10px 0 0">${L('Dossier HouseRules utilisé par ton PC (vu ','HouseRules folder used by your PC (seen ')}${esc(agoTxt(pc.seen))}) : <code>${esc(pc.dir)}</code></p>`:''}
@@ -1398,8 +1401,8 @@ function renderSettings(){
     <label class="toggle"><input type="checkbox" id="p-dll"${load('dm-hasdll')===true?' checked':''}> ${L('AscendedRules.dll est installé dans mon jeu','AscendedRules.dll is installed in my game')}</label>
     <p class="note" id="p-dll-st"></p>
   </div>`;
-  box.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{$('#p-game').value=GAME_PRESETS[+b.dataset.preset][1];$('#p-hr').placeholder=$('#p-game').value+'\\HouseRules';$('#p-bep').placeholder=$('#p-game').value+'\\BepInEx';});
-  $('#p-game').oninput=()=>{$('#p-hr').placeholder=$('#p-game').value.replace(/[\\/]+$/,'')+'\\HouseRules';$('#p-bep').placeholder=$('#p-game').value.replace(/[\\/]+$/,'')+'\\BepInEx';};
+  box.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{$('#p-game').value=GAME_PRESETS[+b.dataset.preset][1];$('#p-hr').placeholder=$('#p-game').value+SEP+'HouseRules';$('#p-bep').placeholder=$('#p-game').value+SEP+'BepInEx';});
+  $('#p-game').oninput=()=>{$('#p-hr').placeholder=$('#p-game').value.replace(/[\\/]+$/,'')+SEP+'HouseRules';$('#p-bep').placeholder=$('#p-game').value.replace(/[\\/]+$/,'')+SEP+'BepInEx';};
   $('#p-save').onclick=()=>{const g=$('#p-game').value.trim();store('dm-gamedir',g&&g!==DEFAULT_GAME?g:null);store('dm-hrdir',$('#p-hr').value.trim()||null);store('dm-bepdir',$('#p-bep').value.trim()||null);store('dm-unitylog',$('#p-ul').value.trim()||null);
     if(typeof setWhere==='function')setWhere();renderExpStatus();toast(L('Paramètres enregistrés','Settings saved'));if(API.fs)checkFolders();liveRefresh(false);};
   $('#p-reset').onclick=()=>{['dm-gamedir','dm-hrdir','dm-bepdir','dm-unitylog'].forEach(k=>store(k,null));if(typeof setWhere==='function')setWhere();renderSettings();toast(L('Chemins par défaut remis','Default paths restored'));liveRefresh(false);};
@@ -1412,17 +1415,17 @@ function dllBadge(st){
   return st==='yes'?'<span style="color:var(--rune)">✓ '+esc(L('AscendedRules.dll est installé dans ton jeu','AscendedRules.dll is installed in your game'))+'</span>'
     :st==='no'?'<span style="color:var(--ember)">⚠ '+esc(L('AscendedRules.dll est absent de ton jeu','AscendedRules.dll is missing from your game'))+'</span>'
     :'? '+esc(L('Impossible de vérifier ici si AscendedRules.dll est installé (à indiquer dans Paramètres)','Cannot check here whether AscendedRules.dll is installed (set it in Settings)'));}
-async function showDllStatus(){const el=$('#p-dll-st');if(!el)return;const st=await dllStatus();el.textContent=st==='yes'?L('Statut actuel : installé.','Current status: installed.'):st==='no'?L('Statut actuel : absent (vu dans BepInEx\\plugins ou dans un log analysé).','Current status: missing (seen in BepInEx\\plugins or in an analysed log).'):L('Statut actuel : inconnu, l\'atelier demandera avant de générer.','Current status: unknown, the workshop will ask before generating.');}
+async function showDllStatus(){const el=$('#p-dll-st');if(!el)return;const st=await dllStatus();el.textContent=st==='yes'?L('Statut actuel : installé.','Current status: installed.'):st==='no'?L('Statut actuel : absent (vu dans BepInEx'+SEP+'plugins ou dans un log analysé).','Current status: missing (seen in BepInEx'+SEP+'plugins or in an analysed log).'):L('Statut actuel : inconnu, l\'atelier demandera avant de générer.','Current status: unknown, the workshop will ask before generating.');}
 async function checkFolders(){
   const out=$('#p-check-out');if(!out||!API.fs)return;out.innerHTML='<p class="note">'+L('Vérification…','Checking…')+'</p>';
   const fs=API.desk.fs,lines=[];const ex=async p=>{try{return await fs.exists(p);}catch(e){return false;}};
   const add=(ok,txt)=>lines.push(`<div class="find ${ok?'info':'error'}">${ok?'✓':'✗'} ${txt}</div>`);
   add(await ex(gameDir()),L('Dossier du jeu : ','Game folder: ')+'<code>'+esc(gameDir())+'</code>');
   const hr=houseRulesDir();if(await ex(hr)){let n=0;try{n=(await fs.readdir(hr)).filter(x=>x.isFile&&/\.json$/i.test(x.name)).length;}catch(e){}add(true,L('HouseRules : ','HouseRules: ')+'<code>'+esc(hr)+'</code> · '+n+L(' mode(s)',' mode(s)'));}else add(false,L('HouseRules introuvable : ','HouseRules not found: ')+'<code>'+esc(hr)+'</code>'+L(' — l\'export ne marchera pas.',' — exporting will not work.'));
-  const bp=bepinexDir();if(await ex(bp)){let pl=[];try{const walk=async(d,k)=>{for(const e of await fs.readdir(d)){if(e.isFile&&/\.dll$/i.test(e.name))pl.push(e.name);else if(!e.isFile&&k<2)await walk(d+'\\'+e.name,k+1).catch(()=>{});}};await walk(bp+'\\plugins',0);}catch(e){}
+  const bp=bepinexDir();if(await ex(bp)){let pl=[];try{const walk=async(d,k)=>{for(const e of await fs.readdir(d)){if(e.isFile&&/\.dll$/i.test(e.name))pl.push(e.name);else if(!e.isFile&&k<2)await walk(d+SEP+e.name,k+1).catch(()=>{});}};await walk(bp+SEP+'plugins',0);}catch(e){}
     const has=re=>pl.some(n=>re.test(n));add(true,L('BepInEx : ','BepInEx: ')+'<code>'+esc(bp)+'</code>');
     add(has(/^HouseRules/i),'HouseRules (plugin)');add(true,'AscendedRules.dll : '+(has(/^AscendedRules/i)?L('trouvé','found'):L('non trouvé (facultatif)','not found (optional)')));
-    add(await ex(bp+'\\LogOutput.log'),'LogOutput.log');}
+    add(await ex(bp+SEP+'LogOutput.log'),'LogOutput.log');}
   else add(false,L('BepInEx introuvable : ','BepInEx not found: ')+'<code>'+esc(bp)+'</code>');
   out.innerHTML=lines.join('');showDllStatus();
 }
@@ -1454,8 +1457,8 @@ function mergeLive(list){
 const HR_SUBS=['','ExampleRulesets']; // HouseRules also loads this subfolder: TheGrayAlien's modes are installed there
 async function readHouseRules(){
   const out=[];
-  for(const sub of HR_SUBS){const dir=houseRulesDir()+(sub?'\\'+sub:'');let ents;try{ents=await API.desk.fs.readdir(dir);}catch(e){if(!sub)throw e;continue;}
-    for(const f of ents.filter(x=>x.isFile&&/\.json$/i.test(x.name))){const t=await API.desk.fs.readFile(dir+'\\'+f.name,'utf8');const p=parseModeText(t);out.push({file:f.name,sub,content:p.c,warning:p.warn,text:t,at:new Date().toISOString()});}}
+  for(const sub of HR_SUBS){const dir=houseRulesDir()+(sub?SEP+sub:'');let ents;try{ents=await API.desk.fs.readdir(dir);}catch(e){if(!sub)throw e;continue;}
+    for(const f of ents.filter(x=>x.isFile&&/\.json$/i.test(x.name))){const t=await API.desk.fs.readFile(dir+SEP+f.name,'utf8');const p=parseModeText(t);out.push({file:f.name,sub,content:p.c,warning:p.warn,text:t,at:new Date().toISOString()});}}
   return out;
 }
 async function publishLive(list){
@@ -1597,7 +1600,7 @@ function renderSlabs(){
   cmScan();validate();
 }
 function setState(s){state=s;openSet=new Set();$('#m-name').value=s.Name;$('#m-desc').value=s.Description;$('#m-nodll').checked=noDll;renderSlabs();changed();}
-const relFile=r=>(r.dir?r.dir+'\\':'')+r.file;
+const relFile=r=>(r.dir?r.dir+SEP:'')+r.file;
 function openRuleset(rs,label,file){const st=newState(rs);st.file=file||'';st.fileFor=st.Name;st.orig=JSON.parse(JSON.stringify(rs.Rules||[]));HIST=[];histLast=null;
   noDll=!(rs.Rules||[]).some(r=>{const d=r&&V.findRule(r.Rule);return d&&d.source!=='HouseRules'&&d.source!=='AdvancedBoardSync.BIE.dll';}); // ticked only when the mode has no DLL rule
   setState(st);AS.last=st.file+'§'+rulesetJson(toRuleset());location.hash='editeur';toast('Ouvert dans l\'éditeur : '+label);}
@@ -1694,7 +1697,7 @@ $('#b-dl').addEventListener('click',async()=>{if(!API.dl)return;try{await API.dl
 const edRenamed=()=>!!(state&&state.file&&state.fileFor!=null&&clean(state.Name).trim()!==clean(state.fileFor).trim());
 function edFile(){return state&&state.file&&!edRenamed()?state.file:undefined;}
 async function edSave(){const rs=toRuleset(),f=edFile()||fileNameFor(rs);
-  if(API.fs&&f!==edFile()&&await API.desk.fs.exists(houseRulesDir()+'\\'+f)){
+  if(API.fs&&f!==edFile()&&await API.desk.fs.exists(houseRulesDir()+SEP+f)){
     if(!confirm(L(f+' existe déjà dans HouseRules. Le remplacer par ce mode ? L’ancienne version sera sauvegardée.',f+' already exists in HouseRules. Replace it with this mode? The previous version will be backed up.')))return {ok:false};}
   else if(await diskChanged(f)&&!confirm(L(f+' a été modifié en dehors de l’atelier depuis que tu l’as ouvert. L’écraser quand même avec ta version ?',f+' was changed outside the atelier since you opened it. Overwrite it with your version anyway?')))return {ok:false};
   const r=await exportRuleset(rs,f);
@@ -1707,7 +1710,7 @@ const AS={t:0,backed:new Set(),last:'',msg:'',disk:{}};let AUTOSAVING=false;
    longer holds that (changed by Claude, by hand or by another window), saving would throw those changes away: the
    auto-save stops and says so, and Save asks first. */
 function diskKey(rs){try{return JSON.stringify(parseLenient(rulesetJson(rs)));}catch(e){return '';}}
-async function diskChanged(f){if(!API.fs||AS.disk[f]==null)return false;const path=houseRulesDir()+'\\'+f;
+async function diskChanged(f){if(!API.fs||AS.disk[f]==null)return false;const path=houseRulesDir()+SEP+f;
   try{if(!(await API.desk.fs.exists(path)))return false;return diskKey(parseLenient(await API.desk.fs.readFile(path,'utf8')))!==AS.disk[f];}catch(e){return false;}}
 function asShow(msg){if(msg!=null)AS.msg=msg;let el=$('#as-st');
   if(!el){const b=$('#b-install');if(!b)return;b.insertAdjacentHTML('afterend','<span id="as-st" class="note" role="status" style="margin-left:8px"></span>');el=$('#as-st');}
@@ -3117,7 +3120,7 @@ $('#l-out').addEventListener('click',e=>{const a=e.target.closest('[data-ai]');i
   const fx=e.target.closest('[data-fixrs]');if(fx){fixMode(+fx.dataset.fixrs);return}
   const o=e.target.closest('[data-openrs]');if(o){const rs=C.rulesets[+o.dataset.openrs];openRuleset(rs.content,rs.name,relFile(rs));}});
 async function readGameLog(kind){
-  const path=kind==='bep'?bepinexDir()+'\\LogOutput.log':playerLogPath();
+  const path=kind==='bep'?bepinexDir()+SEP+'LogOutput.log':playerLogPath();
   try{const t=await API.desk.fs.readFile(path,'utf8');addLog(kind==='bep'?'LogOutput.log':'Player.log',t);}catch(e){toast('Lecture impossible : '+(e.message||e));}
 }
 $('#l-read-bep').addEventListener('click',()=>readGameLog('bep'));
@@ -3147,7 +3150,7 @@ function fixButtons(r,f){
 }
 async function liveContent(i){
   const rs=C.rulesets[i];
-  if(API.fs&&rs.file){try{const t=await API.desk.fs.readFile(houseRulesDir()+(rs.dir?'\\'+rs.dir:'')+'\\'+rs.file,'utf8');const j=parseLenient(t);if(j&&Array.isArray(j.Rules))return {content:j,live:true};}catch(e){}}
+  if(API.fs&&rs.file){try{const t=await API.desk.fs.readFile(houseRulesDir()+(rs.dir?SEP+rs.dir:'')+SEP+rs.file,'utf8');const j=parseLenient(t);if(j&&Array.isArray(j.Rules))return {content:j,live:true};}catch(e){}}
   return {content:clone(rs.content),live:false};
 }
 function autoFixRuleset(content,ctx){
@@ -3282,7 +3285,7 @@ $('#r-list').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.openRs!==undefined){const rs=C.rulesets[+d.openRs];
     // Windows app: the file itself, read now (the list is only read every 2 minutes)
-    if(API.fs&&rs.location&&rs.location.startsWith('Jeu')){try{const p=parseModeText(await API.desk.fs.readFile(houseRulesDir()+(rs.dir?'\\'+rs.dir:'')+'\\'+rs.file,'utf8'));if(p.c){rs.content=p.c;AS.disk[relFile(rs)]=diskKey(p.c);rs.name=clean(p.c.Name)||rs.file;}}catch(err){toast(L('Fichier illisible, version de la liste ouverte : ','File unreadable, the list version is open: ')+(err.message||err));}}
+    if(API.fs&&rs.location&&rs.location.startsWith('Jeu')){try{const p=parseModeText(await API.desk.fs.readFile(houseRulesDir()+(rs.dir?SEP+rs.dir:'')+SEP+rs.file,'utf8'));if(p.c){rs.content=p.c;AS.disk[relFile(rs)]=diskKey(p.c);rs.name=clean(p.c.Name)||rs.file;}}catch(err){toast(L('Fichier illisible, version de la liste ouverte : ','File unreadable, the list version is open: ')+(err.message||err));}}
     openRuleset(rs.content,rs.name||rs.file,relFile(rs));if(rs.live&&!API.fs&&rs.at)setTimeout(()=>toast(L('Version lue dans HouseRules le ','Version read in HouseRules on ')+atTxt(rs.at)+L(' par l’app Windows','by the Windows app')),1600);}
   if(d.dupRs!==undefined){const rs=C.rulesets[+d.dupRs];const o=clone(rs.content);o.Name=clean(o.Name)+' (copie)';openRuleset(o,o.Name)}
   if(d.genRs!==undefined){G.tpl=String(+d.genRs);$('#g-tpl').innerHTML='';location.hash='generateur';}
@@ -3395,7 +3398,7 @@ function setWhere(){
 /* Rules of a personal DLL: read from BepInEx\plugins\WorkshopPersonal.json when that file exists, {rules:[...]} in the catalogue's format.
    They are never in the app: without the file nothing shows them. */
 async function personalRules(){
-  try{const d=await window.claude.use('desktop');return JSON.parse(await d.fs.readFile(bepinexDir()+'\\plugins\\WorkshopPersonal.json')).rules.map(r=>Object.assign(r,{perso:true}));}
+  try{const d=await window.claude.use('desktop');return JSON.parse(await d.fs.readFile(bepinexDir()+SEP+'plugins'+SEP+'WorkshopPersonal.json')).rules.map(r=>Object.assign(r,{perso:true}));}
   catch(e){return [];}
 }
 fetch('data/catalog.json').then(r=>r.json()).then(async cat=>{
@@ -3645,7 +3648,7 @@ function ascLock(){
     +`</p><div class="row"><button class="btn main" data-ascnodll>${L('Décocher « Sans DLL »','Untick “No DLL”')}</button></div><p>`;
   if(ascDll==='yes')return '';
   if(ascDll===null)return L('Vérification d’AscendedRules.dll…','Checking AscendedRules.dll…');
-  if(ascDll==='no')return L('AscendedRules.dll est absent de ton jeu (BepInEx\\plugins) : sans lui, les niveaux et les perks ne marchent pas. Installe-le pour les éditer.','AscendedRules.dll is missing from your game (BepInEx\\plugins): without it, levels and perks do not work. Install it to edit them.')
+  if(ascDll==='no')return L('AscendedRules.dll est absent de ton jeu (BepInEx'+SEP+'plugins) : sans lui, les niveaux et les perks ne marchent pas. Installe-le pour les éditer.','AscendedRules.dll is missing from your game (BepInEx'+SEP+'plugins): without it, levels and perks do not work. Install it to edit them.')
     +`</p><div class="row"><a class="btn main" target="_blank" href="https://github.com/runiiii60/Demeo-Mods/releases">${L('Télécharger AscendedRules.dll','Download AscendedRules.dll')}</a><button class="btn" data-ascre>${L('Revérifier','Check again')}</button></div><p>`;
   return L('L’atelier ne sait pas si AscendedRules.dll est installé dans ton jeu (case décochée dans Paramètres). Les niveaux et les perks ne marchent qu’avec lui.','The workshop does not know whether AscendedRules.dll is in your game (box unticked in Settings). Levels and perks only work with it.')
     +`</p><div class="row"><button class="btn main" data-ascok>${L('AscendedRules.dll est installé','AscendedRules.dll is installed')}</button></div><p>`;}

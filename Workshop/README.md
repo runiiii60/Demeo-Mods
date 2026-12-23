@@ -2,7 +2,7 @@
 
 A Windows app to create and edit Demeo game modes for HouseRules and AscendedRules. It works offline and has nothing to install.
 
-**Version 0.1.6, test version.**
+**Version 0.1.7, test version.** On a Mac, see [`Workshop-Mac/`](../Workshop-Mac/).
 
 ## What it does
 
@@ -24,4 +24,4 @@ A mode opened from your `HouseRules` folder is saved there automatically while y
 
 Game modes made with it may use rules from [Demeo Revolutions](https://github.com/TheGrayAlien/DemeoMods/releases), TheGrayAlien's enhanced version of HouseRules. The editor says so when a mode needs it: the original HouseRules would refuse that mode.
 
-The source code is in [`src/`](src/).
+The source code is in [`src/`](src/). GitHub builds the app again, runs it on a real Windows machine and updates the download at every change of the sources ([`workshop.yml`](../.github/workflows/workshop.yml)).

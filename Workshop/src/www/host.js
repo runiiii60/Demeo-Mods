@@ -1,19 +1,24 @@
-// Gives the page the file services it expects (window.claude), served by the Windows app.
+// Gives the page the file services it expects (window.claude), served by the Windows app or the macOS app.
 // Only files and downloads exist here: no AI, no shared database, no network.
 (() => {
+  const mac = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.host;
   const waiting = new Map();
   let lastId = 0;
-  chrome.webview.addEventListener('message', e => {
-    const m = e.data, p = waiting.get(m.id);
+  const answer = m => {
+    const p = waiting.get(m.id);
     if (!p) return;
     waiting.delete(m.id);
     m.error ? p.reject(new Error(m.error)) : p.resolve(m.value);
-  });
+  };
+  if (mac) window.hostAnswer = answer;
+  else chrome.webview.addEventListener('message', e => answer(e.data));
   const call = (op, ...args) => new Promise((resolve, reject) => {
     const id = ++lastId;
     waiting.set(id, { resolve, reject });
-    chrome.webview.postMessage(JSON.stringify({ id, op, args }));
+    (mac || chrome.webview).postMessage(JSON.stringify({ id, op, args }));
   });
+  // WebKit gives no clipboard to a page served by an app
+  if (mac) Object.defineProperty(navigator, 'clipboard', { value: { writeText: text => call('copy', text) } });
   const services = {
     desktop: { fs: {
       exists: p => call('exists', p),
@@ -28,5 +33,5 @@
       if (!await call('save', filename, data)) throw Object.assign(new Error('declined'), { code: 'declined' });
     } }
   };
-  window.claude = { use: async name => services[name] || null };
+  window.claude = { mac: !!mac, use: async name => services[name] || null };
 })();

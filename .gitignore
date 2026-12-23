@@ -8,3 +8,8 @@ obj/
 # Release archives go in the GitHub releases
 *.zip
 *.rar
+
+# The macOS app is a folder: it can only be downloaded as a zip
+!Workshop-Mac/DemeoModsWorkshop-Mac.zip
+Workshop-Mac/src/build/
+node_modules/
