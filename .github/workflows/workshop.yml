@@ -1,0 +1,94 @@
+# Builds the Workshop on real Windows and macOS machines, runs it there (Workshop/test/smoke.js),
+# and, when both pass on master, replaces the two downloads of the repository.
+name: Workshop
+on:
+  push:
+    branches: [master, workshop-ci]
+    paths: ['Workshop/src/**', 'Workshop/test/**', 'Workshop-Mac/src/**', '.github/workflows/workshop.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet build Workshop/src -c Release -o out
+      - name: Run it like a new user
+        shell: pwsh
+        run: |
+          $game = 'C:\Program Files\Oculus\Software\Software\resolution-games-demeo\demeorift_release'
+          mkdir "$game\HouseRules", "$game\BepInEx\plugins" | Out-Null
+          copy 'Rulesets\Volcom Point Progressive.json' "$game\HouseRules"
+          cd Workshop/test
+          npm install --no-save --no-package-lock playwright-core@1.66.1
+          node windows.mjs ../../out/DemeoModsWorkshop.exe ../../out/windows.png | Tee-Object ../../report.txt
+          $code = $LASTEXITCODE
+          Get-Content ../../report.txt | Select-String FAIL | ForEach-Object { "::error::$_" }
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: 'out/DemeoModsWorkshop.exe' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows-picture, path: 'out/windows.png' }
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run it like a new user
+        run: |
+          game="$HOME/Library/Application Support/Steam/steamapps/common/Demeo"
+          mkdir -p "$game/HouseRules" "$game/BepInEx/plugins"
+          cp 'Rulesets/Volcom Point Progressive.json' "$game/HouseRules/"
+          Workshop-Mac/src/build.sh test 2>&1 | tee build.txt || { grep -E 'error:' build.txt | head -10 | sed 's/^/::error::/'; exit 1; }
+          export WORKSHOP_TEST="$PWD/Workshop/test/smoke.js"
+          (for i in $(seq 40); do sleep 2; screencapture -x mac.png; done) &
+          "Workshop-Mac/src/build/Demeo Mods Workshop.app/Contents/MacOS/DemeoModsWorkshop" > report.txt &
+          app=$!
+          (sleep 180; kill $app) &
+          wait $app && code=0 || code=$?
+          kill %1 || true
+          cat report.txt
+          grep FAIL report.txt | sed 's/^/::error::/' || true
+          [ -s report.txt ] || echo "::error::no report, exit code $code"
+          exit $code
+      - name: Build the app that is shipped
+        run: Workshop-Mac/src/build.sh
+      - name: Start it from its zip
+        run: |
+          unset WORKSHOP_TEST
+          mkdir shipped && ditto -x -k Workshop-Mac/src/build/DemeoModsWorkshop-Mac.zip shipped
+          open "shipped/Demeo Mods Workshop.app"
+          sleep 15
+          pgrep -x DemeoModsWorkshop || { echo "::error::the shipped app stopped"; exit 1; }
+          screencapture -x mac-shipped.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mac, path: 'Workshop-Mac/src/build/DemeoModsWorkshop-Mac.zip' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mac-picture, path: 'mac*.png' }
+
+  publish:
+    needs: [windows, mac]
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: windows, path: Workshop }
+      - uses: actions/download-artifact@v4
+        with: { name: mac, path: Workshop-Mac }
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Workshop/DemeoModsWorkshop.exe Workshop-Mac/DemeoModsWorkshop-Mac.zip
+          git diff --cached --quiet || { git commit -m "Workshop: downloads rebuilt from ${GITHUB_SHA::7}"; git push; }
