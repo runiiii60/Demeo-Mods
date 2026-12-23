@@ -28,6 +28,13 @@ jobs:
           node windows.mjs ../../out/DemeoModsWorkshop.exe ../../out/windows.png | Tee-Object ../../report.txt
           $code = $LASTEXITCODE
           Get-Content ../../report.txt | Select-String FAIL | ForEach-Object { "::error::$_" }
+          if ($code) {
+            Get-Process DemeoModsWorkshop, msedgewebview2 -ErrorAction SilentlyContinue | Format-List Name, Id, MainWindowTitle, Responding
+            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2 } -MaxEvents 3 -ErrorAction SilentlyContinue | Format-List ProviderName, Message
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height
+            [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$env:GITHUB_WORKSPACE\out\windows.png")
+          }
           exit $code
       - uses: actions/upload-artifact@v4
         if: always()

@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 const [exe, picture] = process.argv.slice(2);
 const app = spawn(exe, { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9222' } });
+app.on('exit', code => console.log('the app ended, code', code));
 let browser;
 for (let i = 0; i < 30 && !browser; i++) {
   await new Promise(r => setTimeout(r, 2000));
