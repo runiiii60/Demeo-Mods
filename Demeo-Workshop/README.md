@@ -1,8 +1,10 @@
-# Workshop
+# Demeo Workshop
 
 A Windows app to create and edit Demeo game modes for HouseRules and AscendedRules. It works offline and has nothing to install.
 
-**Version 0.1.7, test version.** On a Mac, see [`Workshop-Mac/`](../Workshop-Mac/).
+**Version 0.1.8, test version.** On a Mac, see [`Demeo-Workshop-Mac/`](../Demeo-Workshop-Mac/).
+
+**New here? Read the [user guide](GUIDE.md):** every tab and function, with pictures.
 
 ## What it does
 
@@ -15,7 +17,7 @@ The interface opens in French on a French Windows and in English on any other. T
 
 ## Install
 
-1. Download [**DemeoModsWorkshop.exe**](https://github.com/runiiii60/Demeo-Mods/raw/master/Workshop/DemeoModsWorkshop.exe) and run it. It is not signed, so Windows may show a warning: click *More info*, then *Run anyway*.
+1. Download [**DemeoWorkshop.exe**](https://github.com/runiiii60/Demeo-Mods/raw/master/Demeo-Workshop/DemeoWorkshop.exe) and run it. It is not signed, so Windows may show a warning: click *More info*, then *Run anyway*.
 2. In *Settings* (*Paramètres*), choose your game folder: Meta / Oculus or Steam.
 
 It needs Windows 10 or 11, 64-bit, with Microsoft Edge WebView2, which is normally already there.

@@ -4,7 +4,7 @@ import WebKit
 // display language of the Mac: French, or English for everyone else
 let french = Locale.preferredLanguages.first?.hasPrefix("fr") ?? false
 func T(_ fr: String, _ en: String) -> String { french ? fr : en }
-let title = T("Atelier Demeo Mods", "Demeo Mods Workshop")
+let title = "Demeo Workshop"
 
 // the page lives inside the app; "workshop" is a scheme that only this window knows
 let origin = "workshop://app/"

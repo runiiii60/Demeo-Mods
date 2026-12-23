@@ -10,6 +10,6 @@ obj/
 *.rar
 
 # The macOS app is a folder: it can only be downloaded as a zip
-!Workshop-Mac/DemeoModsWorkshop-Mac.zip
-Workshop-Mac/src/build/
+!Demeo-Workshop-Mac/DemeoWorkshop-Mac.zip
+Demeo-Workshop-Mac/src/build/
 node_modules/

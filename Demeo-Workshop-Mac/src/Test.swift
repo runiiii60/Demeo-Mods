@@ -1,5 +1,5 @@
 // Only in the test build (build.sh test), never in the app that is shipped:
-// runs Workshop/test/smoke.js inside the real window, prints its report and quits.
+// runs Demeo-Workshop/test/smoke.js inside the real window, prints its report and quits.
 #if TESTING
 import AppKit
 import WebKit

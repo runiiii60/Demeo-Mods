@@ -1,4 +1,4 @@
-// Runs smoke.js inside the real DemeoModsWorkshop.exe through WebView2's debugging port, 9222, which workshop.yml opens in the registry.
+// Runs smoke.js inside the real DemeoWorkshop.exe through WebView2's debugging port, 9222, which workshop.yml opens in the registry.
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';

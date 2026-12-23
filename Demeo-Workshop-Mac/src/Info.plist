@@ -2,14 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key><string>Demeo Mods Workshop</string>
-	<key>CFBundleDisplayName</key><string>Demeo Mods Workshop</string>
+	<key>CFBundleName</key><string>Demeo Workshop</string>
+	<key>CFBundleDisplayName</key><string>Demeo Workshop</string>
 	<key>CFBundleIdentifier</key><string>io.github.runiiii60.demeo-mods-workshop</string>
-	<key>CFBundleExecutable</key><string>DemeoModsWorkshop</string>
+	<key>CFBundleExecutable</key><string>DemeoWorkshop</string>
 	<key>CFBundleIconFile</key><string>app</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
-	<key>CFBundleShortVersionString</key><string>0.1.7</string>
-	<key>CFBundleVersion</key><string>0.1.7</string>
+	<key>CFBundleShortVersionString</key><string>0.1.8</string>
+	<key>CFBundleVersion</key><string>0.1.8</string>
 	<key>CFBundleLocalizations</key><array><string>en</string><string>fr</string></array>
 	<key>LSMinimumSystemVersion</key><string>13.0</string>
 	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>

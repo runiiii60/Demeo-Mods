@@ -1,10 +1,10 @@
-# Builds the Workshop on real Windows and macOS machines, runs it there (Workshop/test/smoke.js),
+# Builds Demeo Workshop on real Windows and macOS machines, runs it there (Demeo-Workshop/test/smoke.js),
 # and, on master, replaces the download of each system that passes.
-name: Workshop
+name: Demeo Workshop
 on:
   push:
     branches: [master]
-    paths: ['Workshop/src/**', 'Workshop/test/**', 'Workshop-Mac/src/**', '.github/workflows/workshop.yml']
+    paths: ['Demeo-Workshop/src/**', 'Demeo-Workshop/test/**', 'Demeo-Workshop-Mac/src/**', '.github/workflows/workshop.yml']
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: dotnet build Workshop/src -c Release -o out
+      - run: dotnet build Demeo-Workshop/src -c Release -o out
       - name: Run it like a new user
         shell: pwsh
         run: |
@@ -28,17 +28,17 @@ jobs:
           mkdir "$game\HouseRules", "$game\BepInEx\plugins" | Out-Null
           copy 'Rulesets\Volcom Point Progressive.json' "$game\HouseRules"
           $policy = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
-          New-Item $policy -Force | New-ItemProperty -Name 'DemeoModsWorkshop.exe' -Value '--remote-debugging-port=9222' | Out-Null
-          cd Workshop/test
+          New-Item $policy -Force | New-ItemProperty -Name 'DemeoWorkshop.exe' -Value '--remote-debugging-port=9222' | Out-Null
+          cd Demeo-Workshop/test
           npm install --no-save --no-package-lock playwright-core@1.66.1
           '' > ../../report.txt
-          node windows.mjs ../../out/DemeoModsWorkshop.exe ../../out/windows.png | Tee-Object ../../report.txt
+          node windows.mjs ../../out/DemeoWorkshop.exe ../../out/windows.png | Tee-Object ../../report.txt
           $code = $LASTEXITCODE
           Get-Content ../../report.txt | Select-String FAIL | ForEach-Object { "::error::$_" }
           exit $code
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: windows, path: 'out/DemeoModsWorkshop.exe' }
+        with: { name: windows, path: 'out/DemeoWorkshop.exe' }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: windows-picture, path: 'out/windows.png' }
@@ -53,10 +53,10 @@ jobs:
           game="$HOME/Library/Application Support/Steam/steamapps/common/Demeo"
           mkdir -p "$game/HouseRules" "$game/BepInEx/plugins"
           cp 'Rulesets/Volcom Point Progressive.json' "$game/HouseRules/"
-          Workshop-Mac/src/build.sh test 2>&1 | tee build.txt || { grep -E 'error:' build.txt | head -10 | sed 's/^/::error::/'; exit 1; }
-          export WORKSHOP_TEST="$PWD/Workshop/test/smoke.js"
+          Demeo-Workshop-Mac/src/build.sh test 2>&1 | tee build.txt || { grep -E 'error:' build.txt | head -10 | sed 's/^/::error::/'; exit 1; }
+          export WORKSHOP_TEST="$PWD/Demeo-Workshop/test/smoke.js"
           (for i in $(seq 40); do sleep 2; screencapture -x mac.png; done) &
-          "Workshop-Mac/src/build/Demeo Mods Workshop.app/Contents/MacOS/DemeoModsWorkshop" > report.txt &
+          "Demeo-Workshop-Mac/src/build/Demeo Workshop.app/Contents/MacOS/DemeoWorkshop" > report.txt &
           app=$!
           (sleep 180; kill $app) &
           wait $app && code=0 || code=$?
@@ -66,18 +66,18 @@ jobs:
           [ -s report.txt ] || echo "::error::no report, exit code $code"
           exit $code
       - name: Build the app that is shipped
-        run: Workshop-Mac/src/build.sh
+        run: Demeo-Workshop-Mac/src/build.sh
       - name: Start it from its zip
         run: |
           unset WORKSHOP_TEST
-          mkdir shipped && ditto -x -k Workshop-Mac/src/build/DemeoModsWorkshop-Mac.zip shipped
-          open "shipped/Demeo Mods Workshop.app"
+          mkdir shipped && ditto -x -k Demeo-Workshop-Mac/src/build/DemeoWorkshop-Mac.zip shipped
+          open "shipped/Demeo Workshop.app"
           sleep 15
-          pgrep -x DemeoModsWorkshop || { echo "::error::the shipped app stopped"; exit 1; }
+          pgrep -x DemeoWorkshop || { echo "::error::the shipped app stopped"; exit 1; }
           screencapture -x mac-shipped.png
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: mac, path: 'Workshop-Mac/src/build/DemeoModsWorkshop-Mac.zip' }
+        with: { name: mac, path: 'Demeo-Workshop-Mac/src/build/DemeoWorkshop-Mac.zip' }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: mac-picture, path: 'mac*.png' }
@@ -93,12 +93,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         if: needs.windows.result == 'success'
-        with: { name: windows, path: Workshop }
+        with: { name: windows, path: Demeo-Workshop }
       - uses: actions/download-artifact@v4
         if: needs.mac.result == 'success'
-        with: { name: mac, path: Workshop-Mac }
+        with: { name: mac, path: Demeo-Workshop-Mac }
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add Workshop Workshop-Mac
+          git add Demeo-Workshop Demeo-Workshop-Mac
           git diff --cached --quiet || { git commit -m "Workshop: downloads rebuilt from ${GITHUB_SHA::7}"; git push; }

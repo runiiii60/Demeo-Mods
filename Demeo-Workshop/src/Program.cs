@@ -12,12 +12,13 @@ using Microsoft.Web.WebView2.WinForms;
 
 static class Program
 {
+    // former name of the app, kept: the settings of its users are there
     public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DemeoModsWorkshop");
     // display language of Windows: French, or English for everyone else
     static readonly bool French = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr";
     public static string Lang => French ? "fr" : "en";
     public static string T(string fr, string en) => French ? fr : en;
-    public static string Title => T("Atelier Demeo Mods", "Demeo Mods Workshop");
+    public const string Title = "Demeo Workshop";
 
     [STAThread]
     static void Main()
