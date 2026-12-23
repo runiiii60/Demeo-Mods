@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -12,6 +13,11 @@ using Microsoft.Web.WebView2.WinForms;
 static class Program
 {
     public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DemeoModsWorkshop");
+    // display language of Windows: French, or English for everyone else
+    static readonly bool French = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr";
+    public static string Lang => French ? "fr" : "en";
+    public static string T(string fr, string en) => French ? fr : en;
+    public static string Title => T("Atelier Demeo Mods", "Demeo Mods Workshop");
 
     [STAThread]
     static void Main()
@@ -55,8 +61,8 @@ static class Program
         var log = Path.Combine(DataDir, "erreur.txt");
         try { Directory.CreateDirectory(DataDir); File.WriteAllText(log, DateTime.Now + Environment.NewLine + e); }
         catch (IOException) { }
-        MessageBox.Show("L'atelier a rencontré une erreur :\n\n" + (e == null ? "" : e.Message) + "\n\nDétail : " + log,
-            "Atelier Demeo Mods", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        MessageBox.Show(T("L'atelier a rencontré une erreur :", "The workshop ran into an error:") + "\n\n" + (e == null ? "" : e.Message) + "\n\n" + T("Détail : ", "Details: ") + log,
+            Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 }
 
@@ -80,7 +86,7 @@ class MainForm : Form
 
     public MainForm()
     {
-        Text = "Atelier Demeo Mods";
+        Text = Program.Title;
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor = Color.FromArgb(0x1e, 0x1e, 0x1e);
         ClientSize = new Size(1400, 900);
@@ -121,7 +127,7 @@ class MainForm : Form
         core.NewWindowRequested += (s, e) => { e.Handled = true; OpenOutside(e.Uri); };
         // never a page from elsewhere: NavigationStarting refuses them
         core.WebMessageReceived += (s, e) => core.PostWebMessageAsJson(Bridge.Handle(e.TryGetWebMessageAsString()));
-        core.Navigate(Origin);
+        core.Navigate(Origin + "?lang=" + Program.Lang);
     }
 
     static string Mime(string name)
@@ -143,14 +149,15 @@ class MainForm : Form
 
     string AskSavePath(string name)
     {
-        using (var d = new SaveFileDialog { FileName = name, Filter = "Mode HouseRules (*.json)|*.json", DefaultExt = "json" })
+        using (var d = new SaveFileDialog { FileName = name, Filter = Program.T("Mode HouseRules", "HouseRules game mode") + " (*.json)|*.json", DefaultExt = "json" })
             return d.ShowDialog(this) == DialogResult.OK ? d.FileName : null;
     }
 
     static void AskForRuntime()
     {
-        if (MessageBox.Show("Il manque Microsoft Edge WebView2, un composant gratuit de Windows.\n\nOuvrir la page de téléchargement de Microsoft ?",
-                "Atelier Demeo Mods", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+        if (MessageBox.Show(Program.T("Il manque Microsoft Edge WebView2, un composant gratuit de Windows.\n\nOuvrir la page de téléchargement de Microsoft ?",
+                "Microsoft Edge WebView2, a free Windows component, is missing.\n\nOpen Microsoft's download page?"),
+                Program.Title, MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
             Process.Start("https://developer.microsoft.com/microsoft-edge/webview2/");
     }
 }

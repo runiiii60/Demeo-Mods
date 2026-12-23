@@ -2,7 +2,7 @@
 
 A Windows app to create and edit Demeo game modes for HouseRules and AscendedRules. It works offline and has nothing to install.
 
-**Version 0.1.5, test version.**
+**Version 0.1.6, test version.**
 
 ## What it does
 
@@ -11,7 +11,7 @@ A Windows app to create and edit Demeo game modes for HouseRules and AscendedRul
 - Read the game's logs and spot known errors.
 - Look up every rule, piece and ability of the game.
 
-The interface is in French or English (FR / EN button, top right).
+The interface opens in French on a French Windows and in English on any other. The FR / EN button, top right, changes it.
 
 ## Install
 
