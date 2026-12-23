@@ -91,6 +91,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with: { ref: master } # its latest state: a run started again later must not push from an old one
       - uses: actions/download-artifact@v4
         if: needs.windows.result == 'success'
         with: { name: windows, path: Demeo-Workshop }
