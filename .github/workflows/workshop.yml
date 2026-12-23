@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: workshop-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -23,18 +27,13 @@ jobs:
           $game = 'C:\Program Files\Oculus\Software\Software\resolution-games-demeo\demeorift_release'
           mkdir "$game\HouseRules", "$game\BepInEx\plugins" | Out-Null
           copy 'Rulesets\Volcom Point Progressive.json' "$game\HouseRules"
+          $policy = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item $policy -Force | New-ItemProperty -Name 'DemeoModsWorkshop.exe' -Value '--remote-debugging-port=9222' | Out-Null
           cd Workshop/test
           npm install --no-save --no-package-lock playwright-core@1.66.1
           node windows.mjs ../../out/DemeoModsWorkshop.exe ../../out/windows.png | Tee-Object ../../report.txt
           $code = $LASTEXITCODE
           Get-Content ../../report.txt | Select-String FAIL | ForEach-Object { "::error::$_" }
-          if ($code) {
-            Get-Process DemeoModsWorkshop, msedgewebview2 -ErrorAction SilentlyContinue | Format-List Name, Id, MainWindowTitle, Responding
-            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2 } -MaxEvents 3 -ErrorAction SilentlyContinue | Format-List ProviderName, Message
-            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-            $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height
-            [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$env:GITHUB_WORKSPACE\out\windows.png")
-          }
           exit $code
       - uses: actions/upload-artifact@v4
         if: always()
