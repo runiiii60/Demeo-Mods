@@ -1,0 +1,2010 @@
+{
+  "Name": "Volcom Point Progressive",
+  "Description": "Take the key and try to escape. Heroes start at level 1 (10 HP, 2 armor, Guardian 5, Replenish Armor) and reach level 6: +1 HP per level, hand from 12 to 17 cards, +1 armor at levels 2 to 4. Level 2: a healing potion, a free card and 2 HP healed on crit. Level 3: a crit buff, 20 gold on crit and a new card. Level 4: an enemy card. Level 5: a card every 2 turns. Level 6: +1 AP and a free card on crit.",
+  "Enabled": true,
+  "Rules": [
+    { "Rule": "AdvancedBoardSync", "Config": true },
+    // HideAdvancedStats: true: hides the AdvancedStats text while the mode runs.
+    { "Rule": "HideAdvancedStats", "Config": true },
+    // BornWithState: These pieces are born with these states and keep them for good (they never wear off).
+    //   Key: a piece, or piece:Enemies / piece:Heroes (its side) / piece:Keyholder (only the one holding a key). Value: the game's state names.
+    // Example:
+    //   {
+    //     "VortexLamp": ["Overcharge"],
+    //     "SummoningRiftSmall:Enemies": ["Overcharge", "Corruption"],
+    //     "TheUnheard:Keyholder": ["Overcharge"]
+    //   }
+    {
+      "Rule": "BornWithState",
+      "Config": {
+        "VortexLamp": ["Overcharge"],
+        "SummoningRiftSmall:Enemies": ["Overcharge", "Corruption"],
+        "SummoningRiftMedium:Enemies": ["Overcharge", "Corruption"],
+        "SummoningRiftBig:Enemies": ["Overcharge", "Corruption"],
+        "TheUnheard:Keyholder": ["Overcharge"]
+      }
+    },
+    {
+      "Rule": "AbilityDamageAllOverridden",
+      "Config": {
+        "Javelin": [15, 25],
+        "Zap": [4, 8],
+        "MagicMissile": [2, 3],
+        "DeathBeam": [4, 8],
+        "FretsOfFire": [5, 10],
+        "Fireball": [10, 15],
+        "EnemyFireball": [4, 6],
+        "PiercingSpear": [5, 8],
+        "TurretDamageProjectile": [4, 6]
+      }
+    },
+    {
+      "Rule": "StartCardsModified",
+      "Config": {
+        "HeroBard": [
+          {"Card": "ReplenishArmor", "ReplenishFrequency": 2},
+          {"Card": "StrengthenCourage", "ReplenishFrequency": 1},
+          {"Card": "DeathBeam", "ReplenishFrequency": 1},
+          {"Card": "ScrollTsunami", "ReplenishFrequency": 0},
+          {"Card": "Tornado", "ReplenishFrequency": 0},
+          {"Card": "SpawnEnemyTurret", "ReplenishFrequency": 0},
+          {"Card": "Heal", "ReplenishFrequency": 0}
+        ],
+        "HeroGuardian": [
+          {"Card": "ReplenishArmor", "ReplenishFrequency": 2},
+          {"Card": "Charge", "ReplenishFrequency": 1},
+          {"Card": "Petrify", "ReplenishFrequency": 0},
+          {"Card": "PiercingSpear", "ReplenishFrequency": 1},
+          {"Card": "Whirlwind", "ReplenishFrequency": 0},
+          {"Card": "TelekineticBurst", "ReplenishFrequency": 0},
+          {"Card": "Heal", "ReplenishFrequency": 0},
+          {"Card": "EnemyPikeMeleeAttack", "ReplenishFrequency": 0}
+        ],
+        "HeroHunter": [
+          {"Card": "ReplenishArmor", "ReplenishFrequency": 2},
+          {"Card": "HunterArrow", "ReplenishFrequency": 1},
+          {"Card": "TurretDamageProjectile", "ReplenishFrequency": 1},
+          {"Card": "CallCompanion", "ReplenishFrequency": 0},
+          {"Card": "MonsterBait", "ReplenishFrequency": 0},
+          {"Card": "Confuse", "ReplenishFrequency": 0},
+          {"Card": "Heal", "ReplenishFrequency": 0},
+          {"Card": "PiercingSpear", "ReplenishFrequency": 0}
+        ],
+        "HeroRogue": [
+          {"Card": "ReplenishArmor", "ReplenishFrequency": 2},
+          {"Card": "Stealth", "ReplenishFrequency": 1},
+          {"Card": "DiseasedBite", "ReplenishFrequency": 1},
+          {"Card": "PoisonGasGrenade", "ReplenishFrequency": 0},
+          {"Card": "EnemyFireball", "ReplenishFrequency": 0},
+          {"Card": "EnemyFrostball", "ReplenishFrequency": 0},
+          {"Card": "Heal", "ReplenishFrequency": 0},
+          {"Card": "Confuse", "ReplenishFrequency": 0}
+        ],
+        "HeroSorcerer": [
+          {"Card": "ReplenishArmor", "ReplenishFrequency": 2},
+          {"Card": "Zap", "ReplenishFrequency": 1},
+          {"Card": "Overcharge", "ReplenishFrequency": 2},
+          {"Card": "Fireball", "ReplenishFrequency": 0},
+          {"Card": "Banish", "ReplenishFrequency": 0},
+          {"Card": "Freeze", "ReplenishFrequency": 0},
+          {"Card": "Heal", "ReplenishFrequency": 0},
+          {"Card": "Teleport", "ReplenishFrequency": 0}
+        ],
+        "HeroWarlock": [
+          {"Card": "ReplenishArmor", "ReplenishFrequency": 2},
+          {"Card": "GuidingLight", "ReplenishFrequency": 0},
+          {"Card": "MissileSwarm", "ReplenishFrequency": 0},
+          {"Card": "Portal", "ReplenishFrequency": 0},
+          {"Card": "MagicMissile", "ReplenishFrequency": 1},
+          {"Card": "TeleportLamp", "ReplenishFrequency": 0},
+          {"Card": "MinionCharge", "ReplenishFrequency": 2},
+          {"Card": "Heal", "ReplenishFrequency": 0},
+          {"Card": "ExplosiveOrb", "ReplenishFrequency": 0}
+        ],
+        "HeroBarbarian": [
+          {"Card": "ReplenishArmor", "ReplenishFrequency": 2},
+          {"Card": "Grapple", "ReplenishFrequency": 1},
+          {"Card": "SpawnRandomLamp", "ReplenishFrequency": 1},
+          {"Card": "GrapplingSmash", "ReplenishFrequency": 0},
+          {"Card": "Implosion", "ReplenishFrequency": 0},
+          {"Card": "ChargeBarbarian", "ReplenishFrequency": 0},
+          {"Card": "Heal", "ReplenishFrequency": 0},
+          {"Card": "MarkOfVerga", "ReplenishFrequency": 0}
+        ]
+      }
+    },
+    {
+      "Rule": "PieceConfigAdjusted",
+      "Config": [
+        {"Piece": "ReptileMutantWizard", "Property": "StartHealth", "Value": 7},
+        {"Piece": "ReptileMutantWizard", "Property": "AttackDamage", "Value": 0},
+        {"Piece": "ReptileMutantWizard", "Property": "PowerIndex", "Value": 8},
+        {"Piece": "ReptileMutantWizard", "Property": "ChanceOfPanicWarcry", "Value": 0.3},
+        {"Piece": "HeroBard", "Property": "StartHealth", "Value": 8},
+        {"Piece": "HeroGuardian", "Property": "StartHealth", "Value": 8},
+        {"Piece": "HeroHunter", "Property": "StartHealth", "Value": 8},
+        {"Piece": "HeroRogue", "Property": "StartHealth", "Value": 8},
+        {"Piece": "HeroSorcerer", "Property": "StartHealth", "Value": 8},
+        {"Piece": "HeroWarlock", "Property": "StartHealth", "Value": 8},
+        {"Piece": "HeroBarbarian", "Property": "StartHealth", "Value": 8},
+        {"Piece": "WarlockMinion", "Property": "StartHealth", "Value": 6},
+        {"Piece": "HeroRogue", "Property": "MoveRange", "Value": 5},
+        {"Piece": "WarlockMinion", "Property": "MoveRange", "Value": 16},
+        {"Piece": "HeroRogue", "Property": "AttackDamage", "Value": 3},
+        {"Piece": "HeroSorcerer", "Property": "AttackDamage", "Value": 3},
+        {"Piece": "HeroWarlock", "Property": "AttackDamage", "Value": 3},
+        {"Piece": "WarlockMinion", "Property": "AttackDamage", "Value": 2},
+        {"Piece": "HeroRogue", "Property": "BerserkBelowHealth", "Value": 0.5},
+        {"Piece": "HeroBarbarian", "Property": "BerserkBelowHealth", "Value": 0.5},
+        {"Piece": "WarlockMinion", "Property": "BerserkBelowHealth", "Value": 0.9},
+        {"Piece": "HeroBard", "Property": "StartArmor", "Value": 3},
+        {"Piece": "HeroHunter", "Property": "StartArmor", "Value": 3},
+        {"Piece": "HeroRogue", "Property": "StartArmor", "Value": 3},
+        {"Piece": "HeroBarbarian", "Property": "StartArmor", "Value": 3},
+        {"Piece": "HeroSorcerer", "Property": "StartArmor", "Value": 3},
+        {"Piece": "HeroWarlock", "Property": "StartArmor", "Value": 3},
+        {"Piece": "HeroGuardian", "Property": "StartArmor", "Value": 3},
+        {"Piece": "WarlockMinion", "Property": "StartArmor", "Value": 5},
+        {"Piece": "ElvenHound", "Property": "StartHealth", "Value": 6},
+        {"Piece": "Spider", "Property": "StartHealth", "Value": 3},
+        {"Piece": "Cavetroll", "Property": "AttackDamage", "Value": 4},
+        {"Piece": "MotherCy", "Property": "StartHealth", "Value": 85},
+        {"Piece": "MotherCy", "Property": "ActionPoint", "Value": 3},
+        {"Piece": "MotherCy", "Property": "PowerIndex", "Value": 1},
+        {"Piece": "RootLord", "Property": "StartHealth", "Value": 125},
+        {"Piece": "RootLord", "Property": "ActionPoint", "Value": 3},
+        {"Piece": "RootLord", "Property": "BarkArmor", "Value": 2},
+        {"Piece": "ElvenMystic", "Property": "AttackDamage", "Value": 2},
+        {"Piece": "TheUnheard", "Property": "StartHealth", "Value": 15},
+        {"Piece": "TheUnheard", "Property": "MoveRange", "Value": 3},
+        {"Piece": "TheUnheard", "Property": "PowerIndex", "Value": 1},
+        {"Piece": "EyeOfAvalon", "Property": "StartHealth", "Value": 10},
+        {"Piece": "Mimic", "Property": "AttackDamage", "Value": 4},
+        {"Piece": "ScabRat", "Property": "AttackDamage", "Value": 4},
+        {"Piece": "Rat", "Property": "StartHealth", "Value": 1},
+        {"Piece": "RootCreeper", "Property": "StartHealth", "Value": 3},
+        {"Piece": "RootCreeper", "Property": "BarkArmor", "Value": 0},
+        {"Piece": "RootCreeper", "Property": "AttackDamage", "Value": 2},
+        {"Piece": "RatKing", "Property": "StartHealth", "Value": 63.17},
+        {"Piece": "RatKing", "Property": "BerserkBelowHealth", "Value": 0.6},
+        {"Piece": "RatKing", "Property": "ActionPoint", "Value": 3}
+      ]
+    },
+    {
+      "Rule": "AbilityActionCostAdjusted",
+      "Config": {
+        "SpawnEnemyTurret": false,
+        "MagicMissile": true,
+        "MinionCharge": true,
+        "PVPHuntersMark": true,
+        "Charge": true,
+        "TeleportLamp": false,
+        "MissileSwarm": true,
+        "PiercingSpear": true,
+        "Fireball": true,
+        "Overcharge": true,
+        "Electricity": true,
+        "ScrollTsunami": true,
+        "Tornado": true,
+        "Whirlwind": true,
+        "BeaconOfSmite": true,
+        "BeaconOfHealing": true,
+        "PoisonedTip": true,
+        "Exterminate": true,
+        "MarkOfAvalon": true,
+        "PoisonGasGrenade": true,
+        "CursedDagger": true,
+        "Flashbang": true,
+        "MagicShield": true,
+        "FretsOfFire": true,
+        "ExplosiveOrb": true,
+        "Freeze": true,
+        "SummonMinion": false,
+        "Implosion": true,
+        "GrapplingSmash": true,
+        "PlayerLeap": true,
+        "Corrupt": true,
+        "StrengthenCourage": true,
+        "Zap": true,
+        "ReplenishArmor": true,
+        "HunterArrow": true,
+        "TurretDamageProjectile": true,
+        "Stealth": true,
+        "DiseasedBite": true,
+        "EnemyFireball": true,
+        "Grapple": true,
+        "SpawnRandomLamp": true
+      }
+    },
+    {
+      "Rule": "AbilityAoeAdjusted",
+      "Config": {
+        "StrengthenCourage": 2,
+        "SongOfRecovery": 1,
+        "Whirlwind": 1,
+        "Flashbang": 1,
+        "ReplenishArmor": 1,
+        "BlockAbilities": 1,
+        "MagicShield": 1,
+        "PoisonGas": 2,
+        "Stealth": 1
+      }
+    },
+    {
+      "Rule": "CardChestAdditionOverridden",
+      "Config": {
+        "HeroBarbarian": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "Petrify",
+          "GodsFury",
+          "GrapplingTotem",
+          "PlayerLeap",
+          "PlayerLeap",
+          "PlayerLeap",
+          "PlayerLeap",
+          "WaterDive",
+          "WaterDive",
+          "GrapplingSmash",
+          "GrapplingSmash",
+          "EnemyFireball",
+          "EnemyFireball",
+          "GrapplingSmash",
+          "PVPHuntersMark",
+          "GrapplingPush",
+          "GrapplingPush",
+          "GrapplingPush",
+          "SummonElemental",
+          "Stealth",
+          "Flashbang",
+          "GodsFury",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "Stealth"
+        ],
+        "HeroGuardian": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "RevealPath",
+          "Regroup",
+          "Rejuvenation",
+          "Grapple",
+          "Flashbang",
+          "PVPHuntersMark",
+          "GodsFury",
+          "BeaconOfHealing",
+          "PiercingSpear",
+          "PiercingSpear",
+          "PiercingSpear",
+          "ExtraActionPotion",
+          "BeaconOfSmite",
+          "Stealth",
+          "WaterDive",
+          "WaterDive",
+          "WaterDive",
+          "LuckPotion",
+          "ProximityMine",
+          "ScrollElectricity",
+          "Whirlwind",
+          "Whirlwind",
+          "Whirlwind"
+        ],
+        "HeroBard": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Stealth",
+          "Implode",
+          "Implode",
+          "Implode",
+          "Rejuvenation",
+          "MagicWall",
+          "GodsFury",
+          "ExtraActionPotion",
+          "SongOfRecovery",
+          "SongOfResilience",
+          "BlockAbilities",
+          "Petrify",
+          "EnemyInvulnerability",
+          "Tornado",
+          "Tornado",
+          "BeaconOfHealing",
+          "Tornado",
+          "Deflect",
+          "LuckPotion",
+          "ScrollElectricity",
+          "ScrollElectricity",
+          "ScrollElectricity",
+          "Portal",
+          "NotesOfConfusion",
+          "ShatteringVoice",
+          "NotesOfConfusion",
+          "ShatteringVoice",
+          "NotesOfConfusion",
+          "ShatteringVoice",
+          "SpawnEnemyTurret"
+        ],
+        "HeroHunter": [
+          "EnemyFrostball",
+          "EnemyFireball",
+          "SpawnSummoningRiftLesser",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "RevealPath",
+          "Stealth",
+          "GodsFury",
+          "RatWhisperer",
+          "CallCompanion",
+          "PoisonedTip",
+          "RatWhisperer",
+          "CallCompanion",
+          "PoisonedTip",
+          "RatWhisperer",
+          "CallCompanion",
+          "PoisonedTip",
+          "ExtraActionPotion",
+          "MarkOfAvalon",
+          "MonsterBait",
+          "WaterDive",
+          "LuckPotion",
+          "ScrollTsunami",
+          "ScrollElectricity",
+          "SummonElemental",
+          "SummonElemental",
+          "Exterminate",
+          "Exterminate",
+          "NotesOfConfusion",
+          "NotesOfConfusion",
+          "NotesOfConfusion",
+          "Exterminate"
+        ],
+        "HeroRogue": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "Grapple",
+          "GodsFury",
+          "Blink",
+          "Blink",
+          "ExtraActionPotion",
+          "PoisonGasGrenade",
+          "CursedDagger",
+          "CursedDagger",
+          "CursedDagger",
+          "ProximityMine",
+          "Flashbang",
+          "Whirlwind",
+          "Whirlwind",
+          "Whirlwind",
+          "LuckPotion",
+          "DiseasedBite",
+          "PVPHuntersMark",
+          "Charge",
+          "Exterminate",
+          "Charge",
+          "Exterminate",
+          "Charge",
+          "Exterminate"
+        ],
+        "HeroSorcerer": [
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "GodsFury",
+          "Banish",
+          "Stealth",
+          "Fireball",
+          "Fireball",
+          "Fireball",
+          "Implode",
+          "LuckPotion",
+          "SongOfRecovery",
+          "Implosion",
+          "Implosion",
+          "Implosion",
+          "ExtraActionPotion",
+          "Petrify",
+          "EnemyInvulnerability",
+          "MagicShield",
+          "ScrollElectricity",
+          "MagicWall",
+          "Portal",
+          "ExplosiveOrb",
+          "ReleaseEnergy",
+          "ExplosiveOrb",
+          "ReleaseEnergy",
+          "ExplosiveOrb",
+          "ReleaseEnergy",
+          "SummonElemental"
+        ],
+        "HeroWarlock": [
+          "SpawnSummoningRiftLesser",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "ScrollTsunami",
+          "LuckPotion",
+          "Stealth",
+          "GodsFury",
+          "ExtraActionPotion",
+          "MagicMissile",
+          "MagicMissile",
+          "BeaconOfHealing",
+          "MagicMissile",
+          "Petrify",
+          "EnemyInvulnerability",
+          "GuidingLight",
+          "Freeze",
+          "MissileSwarm",
+          "Freeze",
+          "MissileSwarm",
+          "Freeze",
+          "MissileSwarm",
+          "Portal",
+          "ScrollElectricity",
+          "Implode",
+          "Deflect",
+          "SummonMinion",
+          "SpawnEnemyTurret"
+        ]
+      }
+    },
+    {
+      "Rule": "CardEnergyAdditionOverridden",
+      "Config": {
+        "HeroBarbarian": [
+          "Antidote",
+          "Bone",
+          "MiniBarricade",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "WaterBottle",
+          "GrapplingPush",
+          "WarCry",
+          "Heal",
+          "TeleportLamp",
+          "TorchLight",
+          "VortexDust",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "Petrify",
+          "GodsFury",
+          "GrapplingTotem",
+          "PlayerLeap",
+          "PlayerLeap",
+          "PlayerLeap",
+          "PlayerLeap",
+          "WaterDive",
+          "WaterDive",
+          "GrapplingSmash",
+          "GrapplingSmash",
+          "EnemyFireball",
+          "EnemyFireball",
+          "GrapplingSmash",
+          "PVPHuntersMark",
+          "GrapplingPush",
+          "GrapplingPush",
+          "GrapplingPush",
+          "SummonElemental",
+          "Stealth",
+          "Flashbang",
+          "GodsFury",
+          "LuckPotion",
+          "ExtraActionPotion",
+          "Stealth",
+          "MarkOfVerga",
+          "MarkOfVerga",
+          "MarkOfVerga",
+          "MarkOfVerga"
+        ],
+        "HeroGuardian": [
+          "MarkOfVerga",
+          "Antidote",
+          "Bone",
+          "MiniBarricade",
+          "WebBomb",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "WaterBottle",
+          "Heal",
+          "Charge",
+          "VortexDust",
+          "WaterDive",
+          "SpawnRandomLamp",
+          "Grapple",
+          "Weaken",
+          "TorchLight",
+          "PiercingSpear",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "RevealPath",
+          "Regroup",
+          "Rejuvenation",
+          "Grapple",
+          "Flashbang",
+          "PVPHuntersMark",
+          "GodsFury",
+          "BeaconOfHealing",
+          "PiercingSpear",
+          "Whirlwind",
+          "Whirlwind",
+          "ExtraActionPotion",
+          "BeaconOfSmite",
+          "Stealth",
+          "WaterDive",
+          "WaterDive",
+          "WaterDive",
+          "LuckPotion",
+          "ProximityMine",
+          "ScrollElectricity",
+          "Whirlwind",
+          "Whirlwind",
+          "Whirlwind",
+          "MarkOfVerga",
+          "MarkOfVerga"
+        ],
+        "HeroBard": [
+          "Antidote",
+          "Heal",
+          "MagicWall",
+          "AcidSpit",
+          "SongOfRecovery",
+          "BlockAbilities",
+          "Bone",
+          "MiniBarricade",
+          "TurretHealProjectile",
+          "Weaken",
+          "ScarePowder",
+          "ImplosionExplosionRain",
+          "LetItRain",
+          "VortexDust",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "TorchLight",
+          "WaterBottle",
+          "NotesOfConfusion",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Stealth",
+          "Implode",
+          "Implode",
+          "Implode",
+          "Rejuvenation",
+          "MagicWall",
+          "GodsFury",
+          "ExtraActionPotion",
+          "SongOfRecovery",
+          "SongOfResilience",
+          "BlockAbilities",
+          "Petrify",
+          "EnemyInvulnerability",
+          "Tornado",
+          "Tornado",
+          "BeaconOfHealing",
+          "Tornado",
+          "Deflect",
+          "LuckPotion",
+          "ScrollElectricity",
+          "ScrollElectricity",
+          "ScrollElectricity",
+          "Portal",
+          "NotesOfConfusion",
+          "ShatteringVoice",
+          "NotesOfConfusion",
+          "ShatteringVoice",
+          "NotesOfConfusion",
+          "ShatteringVoice",
+          "MarkOfVerga",
+          "MarkOfVerga"
+        ],
+        "HeroHunter": [
+          "SplittingArrow",
+          "Antidote",
+          "Bone",
+          "Heal",
+          "MiniBarricade",
+          "ScarePowder",
+          "DrainLife",
+          "VortexDust",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "WaterBottle",
+          "EnemyFrostball",
+          "NaturesCall",
+          "RatWhisperer",
+          "RaiseRoots",
+          "TorchLight",
+          "PVPHuntersMark",
+          "EnemyFireball",
+          "EnemyFrostball",
+          "EnemyFireball",
+          "SpawnSummoningRiftLesser",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "RevealPath",
+          "Stealth",
+          "GodsFury",
+          "RatWhisperer",
+          "CallCompanion",
+          "PoisonedTip",
+          "RatWhisperer",
+          "CallCompanion",
+          "PoisonedTip",
+          "RatWhisperer",
+          "CallCompanion",
+          "PoisonedTip",
+          "ExtraActionPotion",
+          "MarkOfAvalon",
+          "MonsterBait",
+          "WaterDive",
+          "LuckPotion",
+          "ScrollTsunami",
+          "ScrollElectricity",
+          "SummonElemental",
+          "SummonElemental",
+          "Exterminate",
+          "Exterminate",
+          "NotesOfConfusion",
+          "NotesOfConfusion",
+          "NotesOfConfusion",
+          "Exterminate",
+          "Barrage",
+          "MarkOfVerga",
+          "MarkOfVerga",
+          "SpawnEnemyTurret"
+        ],
+        "HeroRogue": [
+          "MarkOfVerga",
+          "Antidote",
+          "Flashbang",
+          "Charge",
+          "Bone",
+          "CoinFlip",
+          "WebBomb",
+          "MiniBarricade",
+          "ScarePowder",
+          "VortexDust",
+          "DrainLife",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "VialOfFireImmunity",
+          "WaterBottle",
+          "TorchLight",
+          "PoisonGasGrenade",
+          "CursedDagger",
+          "ProximityMine",
+          "EnemyMeleeBleed",
+          "Weaken",
+          "PVPHuntersMark",
+          "VenomousSting",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "Grapple",
+          "GodsFury",
+          "Blink",
+          "Blink",
+          "ExtraActionPotion",
+          "PoisonGasGrenade",
+          "CursedDagger",
+          "CursedDagger",
+          "CursedDagger",
+          "ProximityMine",
+          "Flashbang",
+          "Whirlwind",
+          "Whirlwind",
+          "Whirlwind",
+          "LuckPotion",
+          "DiseasedBite",
+          "PVPHuntersMark",
+          "Charge",
+          "Exterminate",
+          "Charge",
+          "Exterminate",
+          "Charge",
+          "Exterminate",
+          "VenomousSting",
+          "MarkOfVerga",
+          "MarkOfVerga"
+        ],
+        "HeroSorcerer": [
+          "Antidote",
+          "Bone",
+          "MiniBarricade",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfIceImmunity",
+          "WaterBottle",
+          "DeathBeam",
+          "Heal",
+          "SpawnRandomLamp",
+          "Banish",
+          "Weaken",
+          "MagicShield",
+          "MagicWall",
+          "TeleportLamp",
+          "TorchLight",
+          "TurretHealProjectile",
+          "EnemyFireball",
+          "ReleaseEnergy",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "GodsFury",
+          "Banish",
+          "Stealth",
+          "Fireball",
+          "Fireball",
+          "Fireball",
+          "Implode",
+          "LuckPotion",
+          "SongOfRecovery",
+          "Implosion",
+          "Implosion",
+          "Implosion",
+          "ExtraActionPotion",
+          "Petrify",
+          "EnemyInvulnerability",
+          "MagicShield",
+          "ScrollElectricity",
+          "MagicWall",
+          "Portal",
+          "ExplosiveOrb",
+          "ReleaseEnergy",
+          "ExplosiveOrb",
+          "ReleaseEnergy",
+          "ExplosiveOrb",
+          "ReleaseEnergy",
+          "BeaconOfHealing",
+          "MarkOfVerga",
+          "MarkOfVerga"
+        ],
+        "HeroWarlock": [
+          "Antidote",
+          "EnemyFrostball",
+          "GuidingLight",
+          "MagicMissile",
+          "Portal",
+          "TurretHealProjectile",
+          "Bone",
+          "SpawnRandomLamp",
+          "TeleportLamp",
+          "Heal",
+          "VortexDust",
+          "MiniBarricade",
+          "ScarePowder",
+          "SodiumHydroxide",
+          "VialOfFireImmunity",
+          "TorchLight",
+          "DrainLife",
+          "WaterBottle",
+          "SpawnSummoningRiftLesser",
+          "EyeOfAvalon",
+          "Heal",
+          "Teleport",
+          "Regroup",
+          "Rejuvenation",
+          "ScrollTsunami",
+          "LuckPotion",
+          "Stealth",
+          "GodsFury",
+          "ExtraActionPotion",
+          "MagicMissile",
+          "MagicMissile",
+          "BeaconOfHealing",
+          "MagicMissile",
+          "Petrify",
+          "EnemyInvulnerability",
+          "GuidingLight",
+          "Freeze",
+          "MissileSwarm",
+          "Freeze",
+          "MissileSwarm",
+          "Freeze",
+          "MissileSwarm",
+          "Portal",
+          "ScrollElectricity",
+          "Implode",
+          "Deflect",
+          "SummonMinion",
+          "MarkOfVerga",
+          "MarkOfVerga"
+        ]
+      }
+    },
+    {
+      "Rule": "RegainAbilityIfMaxxedOutOverridden",
+      "Config": {"Strength": false, "MagicPotion": false, "Speed": false, "VigorPotion": false}
+    },
+    { "Rule": "CardEnergyFromAttackMultiplied", "Config": 0.5 },
+    { "Rule": "CardEnergyFromRecyclingMultiplied", "Config": 0.4 },
+    { "Rule": "GoldPickedUpMultiplied", "Config": 1 },
+    {
+      "Rule": "LevelPropertiesModified",
+      "Config": {
+        "FloorOneGoldMaxAmount": 800,
+        "FloorOneHealingFountains": 2,
+        "FloorOneLootChests": 9,
+        "FloorOneSellswords": 1,
+        "FloorOneMerchant": 1,
+        "FloorOneVillagers": 1,
+        "FloorOnePotionStand": 1,
+        "FloorOneBeggars": 1,
+        "FloorTwoHealingFountains": 2,
+        "FloorTwoLootChests": 9,
+        "FloorTwoMerchant": 1,
+        "FloorTwoBeggars": 1,
+        "FloorTwoSellswords": 1,
+        "FloorTwoPotionStand": 1,
+        "FloorTwoGoldMaxAmount": 1200,
+        "FloorTwoVillagers": 1,
+        "FloorThreeHealingFountains": 2,
+        "FloorThreeLootChests": 6
+      }
+    },
+    {
+      "Rule": "MonsterDeckOverridden",
+      "Config": {
+        "EntranceDeckFloor1": {
+          "SummoningRiftSmall": 4,
+          "SummoningRiftMedium": 2,
+          "ReptileMutantWizard": 2,
+          "SporeFungus": 8,
+          "Spider": 8,
+          "GoblinFighter": 8,
+          "ChestGoblin": 1,
+          "ScabRat": 8,
+          "TheUnseen": 8,
+          "RatNest": 4,
+          "TheUnspoken": 8,
+          "ElvenSpearman": 12,
+          "Mimic": 4,
+          "GiantSpider": 10,
+          "ElvenCultist": 8,
+          "ElvenPriest": 8,
+          "TheUnheard": 2,
+          "HealingBeacon": 8,
+          "ServantOfAlfaragh": 4,
+          "Cavetroll": 4,
+          "ElvenMarauder": 4,
+          "ElvenArcher": 4,
+          "JeweledScarab": 2,
+          "KillerBeeHive": 0
+        },
+        "ExitDeckFloor1": {
+          "SummoningRiftSmall": 4,
+          "SummoningRiftMedium": 2,
+          "ReptileMutantWizard": 2,
+          "SporeFungus": 8,
+          "Spider": 8,
+          "JeweledScarab": 1,
+          "GoblinFighter": 8,
+          "ChestGoblin": 1,
+          "ScabRat": 8,
+          "TheUnseen": 8,
+          "RatNest": 4,
+          "TheUnspoken": 8,
+          "KillerBeeHive": 1,
+          "ElvenSpearman": 16,
+          "Mimic": 4,
+          "GiantSpider": 10,
+          "ElvenCultist": 8,
+          "Cavetroll": 4,
+          "ElvenPriest": 8,
+          "TheUnheard": 2,
+          "HealingBeacon": 8,
+          "ElvenMarauder": 4,
+          "ElvenArcher": 4,
+          "ServantOfAlfaragh": 4
+        },
+        "EntranceDeckFloor2": {
+          "ElvenArcher": 6,
+          "ElvenMystic": 7,
+          "ElvenSkirmisher": 8,
+          "GoblinFighter": 8,
+          "ChestGoblin": 4,
+          "ElvenMarauder": 8,
+          "TheUnseen": 8,
+          "SilentSentinel": 4,
+          "TheUnspoken": 8,
+          "ElvenSpearman": 16,
+          "Mimic": 4,
+          "ReptileMutantWizard": 8,
+          "ElvenCultist": 8,
+          "SummoningRiftSmall": 2,
+          "ElvenPriest": 8,
+          "TheUnheard": 1,
+          "HealingBeacon": 8,
+          "ServantOfAlfaragh": 4,
+          "Bandit": 12,
+          "Thug": 12,
+          "ElvenHound": 4,
+          "JeweledScarab": 2,
+          "KillerBeeHive": 0
+        },
+        "ExitDeckFloor2": {
+          "ElvenArcher": 6,
+          "ElvenMystic": 7,
+          "ElvenSkirmisher": 8,
+          "JeweledScarab": 1,
+          "GoblinFighter": 8,
+          "ChestGoblin": 4,
+          "ElvenMarauder": 8,
+          "TheUnseen": 8,
+          "SilentSentinel": 4,
+          "TheUnspoken": 8,
+          "KillerBeeHive": 1,
+          "ElvenSpearman": 16,
+          "Mimic": 4,
+          "ReptileMutantWizard": 8,
+          "ElvenCultist": 8,
+          "SummoningRiftSmall": 2,
+          "ElvenPriest": 8,
+          "TheUnheard": 1,
+          "HealingBeacon": 8,
+          "Cavetroll": 4,
+          "ServantOfAlfaragh": 4,
+          "Bandit": 12,
+          "Thug": 12,
+          "ElvenHound": 4
+        },
+        "BossDeck": {
+          "JeweledScarab": 1,
+          "ElvenPriest": 10,
+          "ElvenMarauder": 10,
+          "HealingBeacon": 15,
+          "TheUnheard": 2,
+          "TheUnseen": 17,
+          "ElvenMystic": 7,
+          "ReptileMutantWizard": 10,
+          "DruidArcher": 10,
+          "ServantOfAlfaragh": 12,
+          "Gorgon": 6,
+          "GiantSpider": 12,
+          "Cavetroll": 10,
+          "SummoningRiftBig": 2,
+          "SummoningRiftSmall": 2,
+          "SummoningRiftMedium": 2,
+          "KillerBeeHive": 1,
+          "ElvenArcher": 0,
+          "TheUnspoken": 0
+        },
+        "KeyHolderFloor1": "RatKing",
+        "KeyHolderFloor2": "TheUnheard",
+        "Boss": "RootLord"
+      }
+    },
+    {
+      "Rule": "PieceImmunityListAdjusted",
+      "Config": {
+        "ElvenHound": ["Diseased", "Venom"],
+        "Cavetroll": ["CorruptedRage", "Corruption", "Netted", "Tangled"],
+        "Spider": ["Diseased", "Venom"],
+        "SpiderEgg": ["Diseased", "Venom"],
+        "RootCreeper": ["Diseased", "Venom", "Tangled", "Corruption"],
+        "RootBeast": ["CorruptedRage", "Corruption"],
+        "HeroBard": ["Corruption", "CorruptedRage", "Stunned", "Wet"],
+        "HeroGuardian": ["Frozen", "Stunned"],
+        "HeroHunter": ["Stunned", "Corruption", "Panic"],
+        "HeroRogue": ["Stunned", "Panic"],
+        "HeroSorcerer": ["Stunned", "StolenCard"],
+        "HeroWarlock": ["Petrified", "Stunned", "Frozen", "Netted"],
+        "HeroBarbarian": ["Stunned", "Netted"],
+        "WarlockMinion": ["Diseased", "Tangled", "Frozen", "Wet", "Corruption", "Panic", "CorruptedRage", "Stunned"],
+        "MotherCy": [
+          "Petrified",
+          "Netted",
+          "AbilityBlocked",
+          "Stunned",
+          "Panic",
+          "Frozen",
+          "MarkOfAvalon",
+          "Blinded",
+          "Disoriented",
+          "Confused",
+          "CorruptedRage"
+        ],
+        "GiantSpider": ["Diseased", "Venom", "Panic"],
+        "ElvenPriest": ["Panic"],
+        "ElvenMarauder": ["Tangled", "Panic", "Disoriented"],
+        "ServantOfAlfaragh": ["Stunned", "Panic", "Disoriented", "Confused", "CorruptedRage"],
+        "ElvenSpearman": ["CorruptedRage"],
+        "TheUnseen": ["Corruption", "Stunned", "Wet", "Panic", "Disoriented", "Confused"],
+        "TheUnspoken": ["Corruption", "Stunned", "Panic", "Wet", "Disoriented", "Blinded"],
+        "ChestGoblin": ["Corruption", "Stunned", "Wet", "Panic", "Disoriented", "AbilityBlocked"],
+        "SummoningRiftSmall": ["Aggroed", "Blinded", "Panic", "Disoriented", "CorruptedRage", "Stunned", "Diseased", "Wet"],
+        "SummoningRiftMedium": ["Aggroed", "Blinded", "Panic", "Disoriented", "CorruptedRage", "Stunned", "Diseased", "Wet"],
+        "SummoningRiftBig": ["Aggroed", "Blinded", "Panic", "Disoriented", "CorruptedRage", "Stunned", "Diseased", "Wet"],
+        "JeweledScarab": ["CorruptedRage"],
+        "OilLamp": [
+          "Frozen",
+          "Stunned",
+          "Aggroed",
+          "Diseased",
+          "Blinded",
+          "Panic",
+          "Disoriented",
+          "ExposeEnergy",
+          "CorruptedRage",
+          "Confused",
+          "Corruption"
+        ],
+        "GasLamp": [
+          "Frozen",
+          "Stunned",
+          "Aggroed",
+          "Diseased",
+          "Blinded",
+          "Panic",
+          "Disoriented",
+          "ExposeEnergy",
+          "CorruptedRage",
+          "Confused",
+          "Corruption"
+        ],
+        "IceLamp": [
+          "Frozen",
+          "Stunned",
+          "Aggroed",
+          "Diseased",
+          "Blinded",
+          "Panic",
+          "Disoriented",
+          "ExposeEnergy",
+          "CorruptedRage",
+          "Confused",
+          "Corruption"
+        ],
+        "VortexLamp": [
+          "Frozen",
+          "Stunned",
+          "Aggroed",
+          "Diseased",
+          "Blinded",
+          "Panic",
+          "Disoriented",
+          "ExposeEnergy",
+          "CorruptedRage",
+          "Confused",
+          "Corruption"
+        ],
+        "WaterLamp": [
+          "Frozen",
+          "Stunned",
+          "Aggroed",
+          "Diseased",
+          "Blinded",
+          "Panic",
+          "Disoriented",
+          "ExposeEnergy",
+          "CorruptedRage",
+          "Confused",
+          "Corruption"
+        ],
+        "RatKing": ["Stunned", "Frozen", "Panic", "Confused", "Diseased", "Disoriented", "AbilityBlocked"],
+        "RootLord": [
+          "Stunned",
+          "Frozen",
+          "Diseased",
+          "Venom",
+          "Netted",
+          "Petrified",
+          "AbilityBlocked",
+          "MarkOfAvalon",
+          "Panic",
+          "Blinded",
+          "Disoriented",
+          "Confused",
+          "CorruptedRage"
+        ]
+      }
+    },
+    {
+      "Rule": "PieceAbilityListOverridden",
+      "Config": {
+        "GoblinFighter": ["EnemyStealCard", "EnemyStealGold"],
+        "ElvenSkirmisher": ["EnemyMelee", "EnemyPikeMeleeAttack"],
+        "TheUnheard": [
+          "SpawnSummoningRiftGreater",
+          "SpawnElvenSummonerDefenders",
+          "EnemyInvulnerability",
+          "Zap",
+          "EmergencyTeleport",
+          "SpawnBossMinions"
+        ],
+        "KillerBeeHive": ["SpawnGreaterMonster", "AcidSpit"],
+        "ServantOfAlfaragh": ["LeechMelee", "Weaken", "DrainLife", "ExplosiveOrb"],
+        "ElvenMarauder": ["LeechMelee", "Weaken", "Grapple"],
+        "Mimic": ["EnemyMelee", "Grapple"],
+        "ElvenArcher": ["PoisonGasGrenade", "EnemyFireball", "EnemyArrow"],
+        "DruidArcher": ["ArbalestierPoisonedTip", "EnemyStealCard", "EnemyDropStolenGoods"],
+        "TheUnspoken": ["WaterSplash", "Electricity"],
+        "TheUnseen": ["SpawnLesserMonster", "DrainLife"],
+        "ReptileMutantWizard": ["TeleportEnemy", "Weaken", "SpawnSummoningRiftMedium", "TeleportLamp"],
+        "ElvenPriest": ["DrainLife", "SpawnMediumMonster", "Electricity", "TeleportToBattle"],
+        "ElvenMystic": ["EnemyMelee", "SpawnElvenSummonerDefenders", "TeleportLamp", "SpawnRandomLamp", "PoisonGasGrenade"],
+        "MotherCy": [
+          "ImplosionExplosionRain",
+          "Electricity",
+          "MagicShield",
+          "EmergencyTeleport",
+          "SpawnSummoningRiftGreater",
+          "SpawnElvenSummonerDefenders"
+        ],
+        "JeweledScarab": ["EnemyStealGold", "SpawnGoldPile", "EnemyDropStolenGoods"],
+        "GiantSpider": ["PoisonGasGrenade", "LaySpiderEgg", "LeapHeavy"],
+        "ReptileArcher": ["Barrage", "AbsorbCorruption"],
+        "RatKing": [
+          "SpawnBossMinions",
+          "SpawnElvenSummonerDefenders",
+          "VerminFrenzy",
+          "RatKingRatBomb",
+          "DiseasedBite",
+          "PoisonGasGrenade",
+          "ArbalestierPoisonedTip"
+        ],
+        "RootLord": [
+          "ReplenishBarkArmor",
+          "Corrupt",
+          "SpawnBossMinions",
+          "EmergencyTeleport",
+          "Shockwave",
+          "SpawnElvenSummonerDefenders",
+          "EnemyKnockbackMelee"
+        ]
+      }
+    },
+    {
+      "Rule": "PieceBehavioursListOverridden",
+      "Config": {
+        "GoblinFighter": ["Patrol", "AttackAndRetreat", "FleeToFOW", "ChargeMove"],
+        "RootCreeper": ["Patrol", "AttackPlayer"],
+        "Spider": ["Patrol", "AttackPlayer", "RangedAttackHighPrio"],
+        "TheUnspoken": ["Patrol", "AttackPlayer", "RangedAttackHighPrio"],
+        "KillerBeeHive": ["Patrol", "AttackPlayer", "SpawnPiece"],
+        "TheUnseen": ["Patrol", "AttackPlayer", "SpawnPiece"],
+        "GiantSpider": ["Patrol", "AttackPlayer", "RangedAttackHighPrio"],
+        "ElvenMarauder": ["Patrol", "AttackPlayer"],
+        "ServantOfAlfaragh": ["Patrol", "AttackPlayer", "RangedAttackHighPrio"],
+        "ElvenMystic": ["Patrol", "SpawnPiece", "RangedSpellCaster", "AttackPlayer"],
+        "ReptileMutantWizard": ["Patrol", "AttackPlayer", "SpawnPiece", "RangedAttackHighPrio"],
+        "TheUnheard": ["Patrol", "SpawnPiece", "CastOnTeam", "RangedSpellCaster"],
+        "ElvenSkirmisher": ["Patrol", "AttackPlayer", "PikeAttack"],
+        "ElvenPriest": ["Patrol", "SpawnPiece", "AttackPlayer", "RangedAttackHighPrio"],
+        "ElvenArcher": ["Patrol", "RangedSpellCaster", "AttackPlayer"],
+        "ChestGoblin": ["Patrol", "FollowPlayerMeleeAttacker", "AttackAndRetreat", "RangedAttackHighPrio"],
+        "DruidArcher": ["Patrol", "AttackAndRetreat", "RangedAttackHighPrio"],
+        "JeweledScarab": ["AttackAndRetreat", "SpawnPiece"],
+        "MotherCy": ["MotherCyBossBehaviour", "RangedSpellCaster", "AttackPlayer", "SpawnPiece"],
+        "RootLord": ["CastOnSelf", "RangedAttackHighPrio", "RangedSpellCaster", "SpawnPiece", "Patrol", "AttackPlayer"]
+      }
+    },
+    // SpendAllActionPoints: These pieces keep playing while they have AP left instead of ending their turn after an attack (piece or piece:Keyholder).
+    { "Rule": "SpendAllActionPoints", "Config": ["MotherCy", "RootLord"] },
+    // ChargedShockwave: The Mad Elven King's big green attack for these pieces: they charge one turn, the area lights up, the wave (BossShockwave) goes off first thing next turn.
+    //   Pieces: the pieces that use it (no need to give them BossShockwave).
+    //   NotWhenDisabled: true = a petrified, stunned or frozen piece neither charges nor fires.
+    //   ChargeWhenTurnEnds: these pieces may also charge when their turn ends early (otherwise only on their last AP). Needed for the Rat King,
+    //     whose turn ends right after an attack.
+    // Example:
+    //   {
+    //     "Pieces": ["RatKing"],
+    //     "NotWhenDisabled": true,
+    //     "ChargeWhenTurnEnds": ["RatKing"]
+    //   }
+    {
+      "Rule": "ChargedShockwave",
+      "Config": {"Pieces": ["RatKing"], "NotWhenDisabled": true, "ChargeWhenTurnEnds": ["RatKing"]}
+    },
+    // BossWave: The wave of monsters spawned around the boss at the start of the last floor (MonsterDeckOverridden alone places only the boss).
+    //   BudgetMultiplier: how many monsters, as a multiple of the game's own wave (2 = twice as many). They come from the BossDeck.
+    //   MinCost / MaxCost: only monsters whose power cost is in this range (5 and 99 = the game's own).
+    //   NearExit: one more piece placed near the exit (leave it out for none).
+    // Example:
+    //   {
+    //     "BudgetMultiplier": 2,
+    //     "MinCost": 5,
+    //     "MaxCost": 99,
+    //     "NearExit": "BigBoiMutant"
+    //   }
+    { "Rule": "BossWave", "Config": {"BudgetMultiplier": 2, "MinCost": 5, "MaxCost": 99} },
+    // FloorSpawnBudget: More or fewer monsters on a floor: floor number -> multiplier of its spawn budget (1.2 = 20 % more; a floor left out keeps the game's budget).
+    // Example:
+    //   {
+    //     "1": 1,
+    //     "2": 1.2,
+    //     "3": 1.3
+    //   }
+    { "Rule": "FloorSpawnBudget", "Config": {"2": 1.2} },
+    // KeyholderStats: The piece holding a floor key (or the last boss) gets its own data; the other pieces of its kind keep theirs.
+    //   Any piece data name of PieceConfigAdjusted goes straight in: StartHealth (for 4 heroes, less with fewer), ActionPoint, BarkArmor, BerserkBelowHealth...
+    //   Immunities: added to the piece's own. Abilities / Behaviours: replace the piece's lists, for the keyholder only.
+    // Example:
+    //   {
+    //     "TheUnheard": {
+    //       "StartHealth": 85,
+    //       "ActionPoint": 3,
+    //       "BarkArmor": 0,
+    //       "BerserkBelowHealth": 0.5,
+    //       "Immunities": ["Stunned"],
+    //       "Abilities": ["EnemyMelee", "Electricity"],
+    //       "Behaviours": ["Patrol", "AttackPlayer", "RangedSpellCaster"]
+    //     }
+    //   }
+    {
+      "Rule": "KeyholderStats",
+      "Config": {"TheUnheard": {"StartHealth": 85, "ActionPoint": 3, "BarkArmor": 0}}
+    },
+    // PartyScaledEnemies: Enemies get stronger as the heroes' average level goes up (needs LevelUp; replaces EnemyAttackScaled / EnemyHealthScaled, which must not be in the mode too).
+    //   Attack / Health: [multiplier at level 1, multiplier at MaxAverageLevel]. [1, 1.3] = normal at first, +30 % at the top.
+    //   MaxAverageLevel: the average level where the second value is reached.
+    //   Curve: 1 = the same rise at each level, 2 = gentle at first, steep at the end.
+    //   AssumeMaxLevel: true = scaled as at MaxAverageLevel from the start (heroes that start high).
+    //   Attacks / Healths: fixed values for these monsters instead of the scaled ones.
+    //   FixedHealthFollowsPartySize: true = a fixed health is for 4 heroes and still shrinks with fewer.
+    //   SecondRatKingHealth: health of a Rat King brought back by its own death (0 = scaled as usual).
+    // Example:
+    //   {
+    //     "Attack": [1, 1.2],
+    //     "Health": [1, 1.3],
+    //     "MaxAverageLevel": 9,
+    //     "Curve": 1,
+    //     "AssumeMaxLevel": false,
+    //     "Attacks": {
+    //       "RatKing": 9
+    //     },
+    //     "Healths": {
+    //       "RootLord": 125
+    //     },
+    //     "FixedHealthFollowsPartySize": true,
+    //     "SecondRatKingHealth": 0
+    //   }
+    { "Rule": "PartyScaledEnemies", "Config": {"Attack": [1, 1.2], "Health": [1, 1.3]} },
+    // AIDirector: The game's monster director, value by value. Only the names given change; the game's values come back when the mode ends.
+    //   EasySpawnBudgetMultiplier / NormalSpawnBudgetMultiplier: monster budget on easy / normal.
+    //   ActivePowerIndexInLevelSoftRoof: soft cap on the total power of the monsters on the map.
+    //   MaxNumberOfUnitsOnBoardHardCap: most monsters on the board at once.
+    //   AllowedSpawnZoneSaturation: how full a spawn zone may get (0 to 1).
+    //   SpikeTrigger_MediumMap_ZoneDiscoveryPercentage / ..._LargeMap_...: share of the map explored before the spike wave (lower = sooner).
+    //   MaxNumberOfEasyUnitsPerZone / MediumUnits / StrongUnits: most weak / medium / strong monsters per zone.
+    //   The game's own values are those of the example.
+    // Example:
+    //   {
+    //     "EasySpawnBudgetMultiplier": 0.3,
+    //     "NormalSpawnBudgetMultiplier": 1,
+    //     "ActivePowerIndexInLevelSoftRoof": 275,
+    //     "MaxNumberOfUnitsOnBoardHardCap": 50,
+    //     "AllowedSpawnZoneSaturation": 0.8,
+    //     "SpikeTrigger_MediumMap_ZoneDiscoveryPercentage": 0.5,
+    //     "SpikeTrigger_LargeMap_ZoneDiscoveryPercentage": 0.6,
+    //     "MaxNumberOfEasyUnitsPerZone": 7,
+    //     "MaxNumberOfMediumUnitsPerZone": 5,
+    //     "MaxNumberOfStrongUnitsPerZone": 4
+    //   }
+    {
+      "Rule": "AIDirector",
+      "Config": {
+        "EasySpawnBudgetMultiplier": 0.3,
+        "NormalSpawnBudgetMultiplier": 1,
+        "ActivePowerIndexInLevelSoftRoof": 275,
+        "MaxNumberOfUnitsOnBoardHardCap": 80,
+        "AllowedSpawnZoneSaturation": 0.8,
+        "SpikeTrigger_MediumMap_ZoneDiscoveryPercentage": 0.5,
+        "SpikeTrigger_LargeMap_ZoneDiscoveryPercentage": 0.6,
+        "MaxNumberOfEasyUnitsPerZone": 9,
+        "MaxNumberOfMediumUnitsPerZone": 6,
+        "MaxNumberOfStrongUnitsPerZone": 4
+      }
+    },
+    {
+      "Rule": "AbilityRandomPieceList",
+      "Config": {
+        "SpawnGreaterMonster": ["ServantOfAlfaragh", "Cavetroll", "GiantSpider", "Gorgon", "ElvenMarauder"],
+        "SpawnMediumMonster": ["ElvenSkirmisher", "ReptileMutantWizard", "ReptileArcher", "ElvenMystic", "ElvenMystic", "RootBeast"],
+        "SpawnLesserMonster": ["ElvenSpearman", "Rat", "Spider", "GoblinFighter"],
+        "SpawnEnemyTurret": ["RootBeast"],
+        "SpawnBossMinions": ["ScabRat"],
+        "SpawnElvenSummonerDefenders": ["RootCreeper"],
+        "RatKingRatBomb": ["Rat", "Spider", "ScabRat"]
+      }
+    },
+    // PieceAbilitySummonList: What a summoning ability brings when this piece uses it, alive or dying. The piece must have the ability (PieceAbilityListOverridden / PieceUseWhenKilledOverridden).
+    //   Key: the piece that casts (monster, rift or hero), or piece:Keyholder / piece:Heroes / piece:Enemies. Then the ability, then:
+    //     Pieces: exactly what comes out, in this order (a piece written twice comes twice).
+    //     OncePerGame: true = only the first time in a game.
+    //     Caps: a piece already alive this many times is left out.
+    //     MaxDistance: how far to look for a free tile (0 = the ability's own).
+    //   Pieces not listed here keep AbilityRandomPieceList, or the game's own list. Not for SpawnTombstone, SpawnExplodingBarrel or SummoningRiftFusion.
+    // Example:
+    //   {
+    //     "RootLord": {
+    //       "SpawnBossMinions": {
+    //         "Pieces": ["RootCreeper", "RootCreeper", "RootBeast"],
+    //         "OncePerGame": true,
+    //         "Caps": {
+    //           "RootBeast": 2
+    //         },
+    //         "MaxDistance": 6
+    //       }
+    //     },
+    //     "SummoningRiftSmall:Heroes": {
+    //       "SpawnLesserMonster": {
+    //         "Pieces": ["Verochka"]
+    //       }
+    //     }
+    //   }
+    {
+      "Rule": "PieceAbilitySummonList",
+      "Config": {
+        "TheUnheard": {
+          "SpawnElvenSummonerDefenders": {"Pieces": ["SummoningRiftSmall", "SummoningRiftSmall", "SummoningRiftSmall", "SummoningRiftSmall"]},
+          "SpawnBossMinions": {"Pieces": ["TheUnspoken", "TheUnspoken", "TheUnseen", "TheUnseen"]}
+        },
+        "RootLord": {
+          "SpawnBossMinions": {"Pieces": ["RootCreeper", "RootCreeper", "RootBeast", "RootBeast"]},
+          "SpawnElvenSummonerDefenders": {"Pieces": ["SummoningRiftSmall", "SummoningRiftSmall", "SummoningRiftSmall", "SummoningRiftSmall"]}
+        },
+        "TheUnseen": {"SpawnLesserMonster": {"Pieces": ["ElvenHound", "SummoningRiftSmall"]}},
+        "TheUnheard:Keyholder": {
+          "SpawnBossMinions": {"Pieces": ["TheUnseen", "TheUnseen", "TheUnspoken", "TheUnheard"], "Caps": {"TheUnheard": 6}}
+        },
+        "MotherCy": {
+          "SpawnElvenSummonerDefenders": {"Pieces": ["SummoningRiftSmall", "SummoningRiftSmall", "SummoningRiftSmall", "SummoningRiftSmall"]},
+          "SpawnBossMinions": {"Pieces": ["RootCreeper", "RootCreeper", "RootBeast", "RootBeast"]}
+        },
+        "ElvenMystic": {
+          "SpawnElvenSummonerDefenders": {"Pieces": ["SummoningRiftSmall", "SummoningRiftSmall", "SummoningRiftSmall", "SummoningRiftSmall"]}
+        },
+        "SummoningRiftSmall:Heroes": {"SpawnLesserMonster": {"Pieces": ["Verochka"]}},
+        "SummoningRiftMedium:Heroes": {"SpawnMediumMonster": {"Pieces": ["Verochka"]}},
+        "SummoningRiftBig:Heroes": {"SpawnGreaterMonster": {"Pieces": ["Verochka"]}}
+      }
+    },
+    {
+      "Rule": "PieceUseWhenKilledOverridden",
+      "Config": {
+        "GoblinFighter": ["EnemyDropStolenGoods", "SpawnGoblinBrute"],
+        "ElvenMarauder": ["DeathDropVortexDust"],
+        "JeweledScarab": ["EnemyDropStolenGoods", "DeathDropJeweledScarab"],
+        "ServantOfAlfaragh": ["DeathDropJavelin"],
+        "MotherCy": ["BossBerserkOnDeath", "Overload", "SpawnBossMinions", "DeathDropMagicPotion"],
+        "ReptileMutantWizard": ["DeathDropVortexDust"],
+        "GiantSpider": ["LaySpiderEgg"],
+        "TheUnheard": ["SpawnBossMinions"],
+        "VortexLamp": ["Implosion", "Overload"],
+        "RatKing": ["DropChest"],
+        "RootLord": ["BossBerserkOnDeath", "TelekineticBurst", "SpawnBossMinions"]
+      }
+    },
+    { "Rule": "EnemyRespawnDisabled", "Config": true },
+    { "Rule": "PieceDamageResist", "Config": ["RatKing"] },
+    { "Rule": "PieceStrengthStatAdded", "Config": {"WarlockMinion": 2} },
+    { "Rule": "GrappleUnhooked", "Config": true },
+    { "Rule": "PartyDamageOverridden", "Config": false },
+    {
+      "Rule": "PieceExtraStatsAdjusted",
+      "Config": {
+        "HeroGuardian": 5,
+        "HeroHunter": 5,
+        "HeroBard": 5,
+        "HeroBarbarian": 5,
+        "HeroRogue": 5,
+        "HeroWarlock": 5,
+        "HeroSorcerer": 5
+      }
+    },
+    {
+      "Rule": "AbilityBreaksStealthAdjusted",
+      "Config": {
+        "DiseasedBite": false,
+        "VenomousSting": false,
+        "SummonMinion": false,
+        "FretsOfFire": false,
+        "TurretDamageProjectile": false,
+        "CursedDagger": false,
+        "VortexDust": false,
+        "EnemyFrostball": false,
+        "SpawnRandomLamp": false,
+        "Bone": false,
+        "Petrify": false,
+        "DeathBeam": false,
+        "EnemyFireball": false,
+        "Zap": false,
+        "Charge": false,
+        "AcidSpit": false,
+        "DrainLife": false,
+        "PoisonGasGrenade": false,
+        "HunterArrow": false,
+        "PiercingSpear": false,
+        "MinionCharge": false,
+        "MagicMissile": false,
+        "Grapple": false
+      }
+    },
+    {
+      "Rule": "BackstabConfigOverridden",
+      "Config": ["HeroGuardian", "HeroHunter", "HeroBard", "HeroBarbarian", "HeroRogue", "HeroWarlock", "HeroSorcerer"]
+    },
+    { "Rule": "AbilityBackstabAdjusted", "Config": {"Charge": true} },
+    { "Rule": "CourageShantyAddsHp", "Config": 1 },
+    {
+      "Rule": "PiecePieceTypeListOverridden",
+      "Config": {"ReptileMutantWizard": ["Creature", "NonTeleportable"]}
+    },
+    {
+      "Rule": "AbilityHealOverridden",
+      "Config": {"Heal": 10, "Rejuvenation": 15, "AltarHeal": 20, "BeaconOfSmite": 5, "TurretHealProjectile": 4}
+    },
+    {
+      "Rule": "ApplyEffectOnHitAdjusted",
+      "Config": {
+        "SwordOfAvalon": "Confused",
+        "EyeOfAvalon": "Confused",
+        "ChestGoblin": "Fearless",
+        "WarlockMinion": "ExposeEnergy",
+        "Barricade": "Thorns",
+        "Torch": "Overcharge",
+        "JeweledScarab": "Weaken1Turn",
+        "KillerBeeHive": "Luck",
+        "SellswordArbalestierActive": "Panic",
+        "ElvenMystic": "Diseased"
+      }
+    },
+    {
+      "Rule": "AbilityTargetEffects",
+      "Config": {
+        "Javelin": ["Weaken1Turn"],
+        "Zap": [],
+        "PanicPowderArrow": ["Panic"],
+        "Shockwave": [],
+        "TelekineticBurst": ["Confused"],
+        "TurretHighDamageProjectile": ["Panic"],
+        "AcidSpit": ["Diseased"]
+      }
+    },
+    {
+      "Rule": "StatusEffectConfig",
+      "Config": [
+        {
+          "effectStateType": "HealingSong",
+          "durationTurns": 3,
+          "tickWhen": "EndTurn",
+          "stacks": true,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 4,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Luck",
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Courageous",
+          "durationTurns": 3,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 1,
+          "healthBoost": 1,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Fearless",
+          "durationTurns": 3,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 2,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Venom",
+          "durationTurns": 3,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "applyAfterDissipate": "Diseased",
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Heroic",
+          "durationTurns": 3,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 2,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Netted",
+          "durationTurns": 1,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "healPerTurn": 0,
+          "healthBoost": 0
+        },
+        {
+          "effectStateType": "Invulnerable1",
+          "durationTurns": 1,
+          "tickWhen": "StartTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Berserk",
+          "durationTurns": 2,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Recovery",
+          "durationTurns": 3,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 3,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Panic",
+          "durationTurns": 1,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 1,
+          "counterAttackDamage": 1,
+          "useOnDissipate": 0
+        },
+        {
+          "effectStateType": "Confused",
+          "durationTurns": 2,
+          "tickWhen": "EndTurn",
+          "stacks": false,
+          "damagePerTurn": 0,
+          "clearOnNewLevel": false,
+          "damageTags": null,
+          "healPerTurn": 0,
+          "healthBoost": 0,
+          "killOnExpire": false,
+          "counterAttackDirections": 0,
+          "counterAttackDamage": 0,
+          "useOnDissipate": 0
+        }
+      ]
+    },
+    // SecondKeyholder: Last floor: this piece joins the boss as a second keyholder; both must die. The first key killed goes into the chest, or disappears.
+    { "Rule": "SecondKeyholder", "Config": "MotherCy" },
+    // MapPoolEveryGame: true: every game, "Play again" included, draws its floors from MyRandomLevelSequenceOverridden, never a boss arena last.
+    { "Rule": "MapPoolEveryGame", "Config": true },
+    {
+      "Rule": "MyRandomLevelSequenceOverridden",
+      "Config": [
+        "ForestFloor03",
+        "ForestFloor06",
+        "ForestFloor07",
+        "SewersFloor08",
+        "ElvenFloor12",
+        "ElvenFloor10",
+        "ElvenFloor08",
+        "TownsFloor01",
+        "TownsFloor02",
+        "TownsFloor03"
+      ]
+    },
+    // LevelUp: Heroes level up and get, at each level, the perks written under "Heroes" ("All" = every hero).
+    // Example (one level, every setting):
+    //   "HeroWarlock": { "3": { "Free": ["MinionCharge"], "Card": { "Fireball": 2 }, "Take": { "Zap": 1 }, "Knockdowns": 1, "HandSize": 1, "Stats": { "MagicBonus": 1 }, "Minions": { "WarlockMinion": { "Strength": 1 } }, "Unlock": ["FreeGoldOnCrit", "FreeArmorOnCrit:LastAction"] } }
+    {
+      "Rule": "LevelUp",
+      "Config": {
+        "MaxLevel": 9,
+        "Heroes": {
+          "All": {
+            "2": {"HandSize": 1},
+            "3": {"HandSize": 1},
+            "4": {"Stats": {"Health": 2}, "HandSize": 1},
+            "6": {"HandSize": 1}
+          },
+          "HeroBard": {
+            "2": {"Free": ["StrengthenCourage"], "Unlock": ["FreeHealOnCrit", "FreeArmorOnCrit:LastAction"]},
+            "3": {"Unlock": ["FreeGoldOnCrit", "FreeBuffOnCrit"], "HandSize": 1},
+            "4": {"Free": ["DeathBeam"]},
+            "5": {"Unlock": ["FreeAbilityOnCrit:LastAction"]},
+            "6": {"Card": {"ShatteringVoice": 1}},
+            "7": {"Card": {"ScrollTsunami": 2}},
+            "8": {"Stats": {"MagicBonus": 1}},
+            "9": {"Card": {"Tornado": 3}, "Unlock": ["FreeActionPointsOnCrit:LastAction"]}
+          },
+          "HeroGuardian": {
+            "2": {"Free": ["Charge"], "Unlock": ["FreeHealOnCrit"]},
+            "3": {"Unlock": ["FreeGoldOnCrit", "FreeBuffOnCrit", "FreeActionPointsOnCrit", "FreeArmorOnCrit"]},
+            "4": {"Card": {"PiercingSpear": 1}},
+            "5": {"Unlock": ["FreeAbilityOnCrit:LastAction"]},
+            "6": {"Card": {"Whirlwind": 2}},
+            "7": {"Card": {"BeaconOfHealing": 3}},
+            "8": {"Stats": {"Strength": 1}},
+            "9": {"Card": {"BeaconOfSmite": 3}}
+          },
+          "HeroHunter": {
+            "2": {
+              "Free": ["HunterArrow"],
+              "Card": {"TurretDamageProjectile": 1},
+              "Unlock": ["FreeHealOnCrit", "FreeArmorOnCrit:LastAction"]
+            },
+            "3": {"Unlock": ["FreeGoldOnCrit", "FreeBuffOnCrit"]},
+            "4": {"Free": ["TurretDamageProjectile"]},
+            "5": {"Unlock": ["FreeAbilityOnCrit:LastAction"]},
+            "6": {"Card": {"PoisonedTip": 2}},
+            "7": {"Card": {"MarkOfAvalon": 3}},
+            "8": {"Stats": {"Strength": 1}},
+            "9": {"Card": {"Exterminate": 2}, "Unlock": ["FreeActionPointsOnCrit:LastAction"]}
+          },
+          "HeroRogue": {
+            "2": {
+              "Free": ["Stealth"],
+              "Card": {"DiseasedBite": 1},
+              "Unlock": ["FreeHealOnCrit", "FreeArmorOnCrit:LastAction"]
+            },
+            "3": {"Unlock": ["FreeGoldOnCrit", "FreeBuffOnCrit"]},
+            "4": {"Free": ["DiseasedBite"]},
+            "5": {"Unlock": ["FreeAbilityOnCrit:LastAction"]},
+            "6": {"Card": {"PoisonGasGrenade": 2}},
+            "7": {"Card": {"ProximityMine": 1}},
+            "8": {"Stats": {"Strength": 1}},
+            "9": {"Card": {"CursedDagger": 2}, "Unlock": ["FreeActionPointsOnCrit:LastAction"]}
+          },
+          "HeroSorcerer": {
+            "2": {
+              "Free": ["Zap"],
+              "Card": {"Electricity": 2},
+              "Unlock": ["FreeHealOnCrit", "FreeArmorOnCrit:LastAction"]
+            },
+            "3": {"Unlock": ["FreeGoldOnCrit", "FreeBuffOnCrit"]},
+            "4": {"Card": {"Fireball": 2}},
+            "5": {"Unlock": ["FreeAbilityOnCrit:LastAction"]},
+            "6": {"Card": {"FretsOfFire": 2}},
+            "7": {"Card": {"MagicShield": 3}},
+            "8": {"Stats": {"MagicBonus": 1}},
+            "9": {"Card": {"ExplosiveOrb": 3}, "Unlock": ["FreeActionPointsOnCrit:LastAction"]}
+          },
+          "HeroWarlock": {
+            "2": {"Free": ["MagicMissile"], "Unlock": ["FreeHealOnCrit", "FreeArmorOnCrit:LastAction"]},
+            "3": {"Free": ["MinionCharge"], "Unlock": ["FreeGoldOnCrit", "FreeBuffOnCrit"]},
+            "4": {"Card": {"EnemyFrostball": 2}, "Minions": {"WarlockMinion": {"Strength": 1, "MoveRange": 1}}},
+            "5": {"Unlock": ["FreeAbilityOnCrit:LastAction"]},
+            "6": {"Card": {"Freeze": 3}, "Minions": {"WarlockMinion": {"Strength": 1}}},
+            "7": {"Card": {"StrengthenMinion": 2}},
+            "8": {"Stats": {"MagicBonus": 1}},
+            "9": {"Card": {"MissileSwarm": 2}, "Unlock": ["FreeActionPointsOnCrit:LastAction"]}
+          },
+          "HeroBarbarian": {
+            "2": {"Free": ["Grapple"], "Unlock": ["FreeHealOnCrit", "FreeArmorOnCrit:LastAction"]},
+            "3": {"Unlock": ["FreeGoldOnCrit", "FreeBuffOnCrit"]},
+            "4": {"Free": ["SpawnRandomLamp"]},
+            "5": {"Unlock": ["FreeAbilityOnCrit:LastAction"]},
+            "6": {"Card": {"GrapplingSmash": 2}},
+            "7": {"Card": {"Implosion": 3}},
+            "8": {"Stats": {"Strength": 1}},
+            "9": {"Card": {"PlayerLeap": 2}, "Unlock": ["FreeActionPointsOnCrit:LastAction"]}
+          }
+        },
+        "Texts": {
+          "All": {
+            "2": "<color=#FFD700>+1 hand size</color>",
+            "3": "<color=#FFD700>+1 hand size</color>",
+            "4": "<color=#FF00FF>+2 HP Max!</color> <color=#FFD700>+1 hand size</color>",
+            "6": "<color=#FFD700>+1 hand size</color>"
+          },
+          "HeroBard": {
+            "2": "<color=#00FF00>StrengthenCourage is now FREE</color> <color=#FF00FF>+ Heal on CRIT</color> <color=#FF6600>+1 Armor on last-action CRIT (max 5)</color>",
+            "3": "<color=#FFD700>+20 Gold on CRIT</color> <color=#0080FF>+ Deflect on CRIT</color> <color=#9400D3>+1 hand size</color>",
+            "4": "<color=#FFD700>DeathBeam is now FREE</color>",
+            "5": "<color=#FFD700>DeathFlurry on last-action CRIT</color>",
+            "6": "<color=#FFD700>ShatteringVoice UNLOCKED</color>",
+            "7": "<color=#FFD700>ScrollTsunami UNLOCKED</color>",
+            "8": "<color=#00FFFF>+1 Magic Bonus</color>",
+            "9": "<color=#FFD700>Tornado UNLOCKED</color> <color=#FF6600>+1 AP on last-action CRIT</color>"
+          },
+          "HeroGuardian": {
+            "2": "<color=#00FF00>Charge is now FREE</color> <color=#FF00FF>+ Heal on CRIT</color>",
+            "3": "<color=#FFD700>+20 Gold on CRIT</color> <color=#0080FF>+1 AP on CRIT</color> <color=#FF6600>+1 Armor on CRIT</color>",
+            "4": "<color=#FFD700>PiercingSpear UNLOCKED</color>",
+            "5": "<color=#FFD700>TelekineticBurst on last-action CRIT</color>",
+            "6": "<color=#FFD700>Whirlwind UNLOCKED</color>",
+            "7": "<color=#FFD700>BeaconOfHealing UNLOCKED</color>",
+            "8": "<color=#FF6600>+1 Strength</color>",
+            "9": "<color=#FFD700>BeaconOfSmite UNLOCKED</color>"
+          },
+          "HeroHunter": {
+            "2": "<color=#00FF00>HunterArrow is now FREE</color> <color=#FFD700>+ TurretDamageProjectile UNLOCKED</color> <color=#FF00FF>+ Heal on CRIT</color> <color=#FF6600>+1 Armor on last-action CRIT (max 5)</color>",
+            "3": "<color=#FFD700>+20 Gold on CRIT</color> <color=#0080FF>+ Bark Armor on CRIT</color>",
+            "4": "<color=#FFD700>TurretDamageProjectile is now FREE</color>",
+            "5": "<color=#FFD700>ScrollElectricity on last-action CRIT</color>",
+            "6": "<color=#FFD700>PoisonedTip UNLOCKED</color>",
+            "7": "<color=#FFD700>MarkOfAvalon UNLOCKED</color>",
+            "8": "<color=#FF6600>+1 Strength</color>",
+            "9": "<color=#FFD700>Exterminate UNLOCKED</color> <color=#FF6600>+1 AP on last-action CRIT</color>"
+          },
+          "HeroRogue": {
+            "2": "<color=#00FF00>Stealth is now FREE</color> <color=#FFD700>+ DiseasedBite UNLOCKED</color> <color=#FF00FF>+ Heal on CRIT</color> <color=#FF6600>+1 Armor on last-action CRIT (max 5)</color>",
+            "3": "<color=#FFD700>+20 Gold on CRIT</color> <color=#0080FF>+ Invisibility on CRIT</color>",
+            "4": "<color=#FFD700>DiseasedBite is now FREE</color>",
+            "5": "<color=#FFD700>Blink on last-action CRIT</color>",
+            "6": "<color=#FFD700>PoisonGasGrenade UNLOCKED</color>",
+            "7": "<color=#FFD700>ProximityMine UNLOCKED</color>",
+            "8": "<color=#FF6600>+1 Strength</color>",
+            "9": "<color=#FFD700>CursedDagger UNLOCKED</color> <color=#FF6600>+1 AP on last-action CRIT</color>"
+          },
+          "HeroSorcerer": {
+            "2": "<color=#00FF00>Zap is now FREE</color> <color=#FFD700>+ Electricity UNLOCKED</color> <color=#FF00FF>+ Heal on CRIT</color> <color=#FF6600>+1 Armor on last-action CRIT (max 5)</color>",
+            "3": "<color=#FFD700>+20 Gold on CRIT</color> <color=#0080FF>+ Magic Shield on CRIT</color>",
+            "4": "<color=#FFD700>Fireball UNLOCKED</color>",
+            "5": "<color=#FFD700>ShatteringVoice on last-action CRIT</color>",
+            "6": "<color=#FFD700>FretsOfFire UNLOCKED</color>",
+            "7": "<color=#FFD700>MagicShield UNLOCKED</color>",
+            "8": "<color=#00FFFF>+1 Magic Bonus</color>",
+            "9": "<color=#FFD700>ExplosiveOrb UNLOCKED</color> <color=#FF6600>+1 AP on last-action CRIT</color>"
+          },
+          "HeroWarlock": {
+            "2": "<color=#00FF00>MagicMissile is now FREE</color> <color=#FF00FF>+ Heal on CRIT</color> <color=#FF6600>+1 Armor on last-action CRIT (max 5)</color>",
+            "3": "<color=#0080FF>MinionCharge is now FREE</color> <color=#FFD700>+20 Gold on CRIT</color> <color=#FF6600>+1 Magic Armor on CRIT</color>",
+            "4": "<color=#FFD700>EnemyFrostball UNLOCKED</color> <color=#FFD700>+ Minion +1 Strength, +1 Move</color>",
+            "5": "<color=#FFD700>EnemyFrostball on last-action CRIT</color>",
+            "6": "<color=#FFD700>Freeze UNLOCKED</color> <color=#FFD700>+ Minion +1 Strength</color>",
+            "7": "<color=#FFD700>StrengthenMinion UNLOCKED</color>",
+            "8": "<color=#00FFFF>+1 Magic Bonus</color>",
+            "9": "<color=#FFD700>MissileSwarm UNLOCKED</color> <color=#FF6600>+1 AP on last-action CRIT</color>"
+          },
+          "HeroBarbarian": {
+            "2": "<color=#FFD700>Grapple is now FREE</color> <color=#FF00FF>+ Heal on CRIT</color> <color=#FF6600>+1 Armor on last-action CRIT (max 5)</color>",
+            "3": "<color=#FFD700>+20 Gold on CRIT</color> <color=#FF6600>+ Mark of Verga on CRIT</color>",
+            "4": "<color=#FFD700>SpawnRandomLamp is now FREE</color>",
+            "5": "<color=#FFD700>Implosion on last-action CRIT</color>",
+            "6": "<color=#FFD700>GrapplingSmash UNLOCKED</color>",
+            "7": "<color=#FFD700>Implosion UNLOCKED</color>",
+            "8": "<color=#FF6600>+1 Strength</color>",
+            "9": "<color=#FFD700>PlayerLeap UNLOCKED</color> <color=#FF6600>+1 AP on last-action CRIT</color>"
+          }
+        },
+        "AlwaysFree": ["SummonMinion"],
+        "PanelText": "\n\n\n<b>Welcome to Volcom Point Progressive!</b>\n\nHeroes LEVEL UP by earning points: hits, kills, healing allies, loot, chests and doors all count, and 100 points make a new level (counter on the Strength in Numbers icon). When knocked down you MUST be picked up by magic, a potion, or a fountain, or you lose a level. Leveling up heals you and revives you if you were downed. Each level unlocks a different ability depending on your hero. If you die and return to pick another character, you will start back at level 1. Party members can check their current level and ability details by grabbing their own character in-game.\n\nExpect MORE enemies than the base game — both while exploring and Even more during boss fights, which now spawn extra waves alongside the boss itself.\n\nThe pace is also more relentless: zones fill up faster and difficulty spikes trigger earlier than in the base game, so encounters escalate before you've finished exploring.\n\nEach hero's attacks and abilities are tied to their own element: Fire for the Sorcerer, Ice for the Warlock, Lightning for the Bard, Poison for the Rogue, etc.\n\n\nLevel 1 - You have 2 knockdowns, restored on each new floor, and none of your abilities are free yet.\nLevel 2 - Your starting ability becomes free, and some heroes unlock an extra one. Critical hits heal you, and a critical hit on your last action gives +1 Armor (max 5).\nLevel 3 - Critical hits trigger a special effect tied to your class and grant +20 Gold.\nLevel 4 - +2 Max Health, and a class-specific ability becomes free or is unlocked.\nLevel 5 - A critical hit on your last action grants a free class-specific card.\nLevel 6 - A new replenishable ability.\nLevel 7 - A new replenishable ability.\nLevel 8 - A permanent stat bonus: +1 Strength, or +1 Magic Bonus for the Bard, Sorcerer and Warlock.\nLevel 9 - Your class's ultimate ability is unlocked, and a critical hit on your last action grants +1 Action Point.",
+        "Progression": "Points",
+        "Points": {
+          "KillEnemy": 1,
+          "HurtEnemy": 1,
+          "HurtBoss": 2,
+          "KillBoss": 10,
+          "HurtSelf": -1,
+          "KillSelf": -2,
+          "BuffPlayer": 1,
+          "HurtPlayer": -1,
+          "KillPlayer": -2,
+          "RevivePlayer": 4,
+          "LootGold": 2,
+          "LootChest": 3,
+          "LootStand": 4,
+          "OpenDoor": 1,
+          "UnlockDoor": 2,
+          "UseFountain": 4,
+          "Keyholder": 0,
+          "CritBonus": 0,
+          "FloorClearBonus": 0,
+          "KillHealthDivisor": 10,
+          "LevelPercentage": 3.45
+        }
+      }
+    },
+    // IntroText: The text at the top of the "Active Rules" panel, instead of the mode's name line. <color=#RRGGBB>...</color> colours a part.
+    {
+      "Rule": "IntroText",
+      "Config": "<color=#000000>Playing</color> <color=#FFD700>Volcom Point Progressive</color> <color=#000000>ruleset!</color>\n<color=#0080FF><b>by ruNIIII</b></color>"
+    },
+    // Hud: The text shown when a hero is grabbed (VR) or selected (PC).
+    //   Hud: the lines, in this order. Name, Level, CurrentPerk (this level's text), NextPerk (the next one), Knockdowns, Replenishable (cards that come back),
+    //     Strength, Swiftness, Magic, Resist, Immunities, CritEffects (the hero's CritText).
+    //   HudSeconds: how long it stays. CritText: one line per hero, shown under "Critical hit" with CritEffects.
+    // Example:
+    //   {
+    //     "Hud": ["Name", "Level", "CurrentPerk", "NextPerk", "Knockdowns", "Replenishable", "Strength", "Swiftness", "Magic", "Resist", "Immunities", "CritEffects"],
+    //     "HudSeconds": 12,
+    //     "CritText": {
+    //       "HeroBard": "Deflect on CRIT"
+    //     }
+    //   }
+    {
+      "Rule": "Hud",
+      "Config": {
+        "Hud": [
+          "Name",
+          "Level",
+          "CurrentPerk",
+          "NextPerk",
+          "Knockdowns",
+          "Replenishable",
+          "Strength",
+          "Swiftness",
+          "Magic",
+          "Resist",
+          "Immunities"
+        ],
+        "HudSeconds": 12
+      }
+    },
+    // ActionPointsCounter: true: each hero's points on the StrengthInNumbers icon (with LevelUp "Points": the % of the next level; otherwise a running total).
+    { "Rule": "ActionPointsCounter", "Config": true },
+    // LevelLossOnRevive: true: a hero revived by another player's Revive card loses a level and what it gave.
+    { "Rule": "LevelLossOnRevive", "Config": true },
+    // CardLimitExtended: Every hero's hand holds at least this many cards in all (multiplayer safe). LevelUp's HandSize adds to it per hero.
+    { "Rule": "CardLimitExtended", "Config": 13 },
+    {
+      "Rule": "FreeHealOnCrit",
+      "Config": ["HeroBard", "HeroGuardian", "HeroHunter", "HeroRogue", "HeroSorcerer", "HeroWarlock", "HeroBarbarian"]
+    },
+    {
+      "Rule": "FreeGoldOnCrit",
+      "Config": {
+        "HeroBard": 20,
+        "HeroGuardian": 20,
+        "HeroHunter": 20,
+        "HeroRogue": 20,
+        "HeroSorcerer": 20,
+        "HeroWarlock": 20,
+        "HeroBarbarian": 20
+      }
+    },
+    // FreeBuffOnCrit: Each hero gets one effect on a critical hit (from the level of its Unlock in LevelUp, or from the start).
+    //   The number after ":" depends on the effect:
+    //     "Bark:N": bark armour raised to N points (it does not add: at N or more nothing changes); it stays until hits take it away.
+    //     "MagicArmor:N": +N magic armour points.
+    //     "MarkOfVerga:N": +N Verga points, added to what is left.
+    //     Any other state ("Deflect:N", "Invisibility:N", "ExtraAction:N"...): it lasts N turns. Without a number: 1 turn.
+    //   Classic armour is FreeArmorOnCrit, not this rule.
+    // Example:
+    //   {
+    //     "HeroBard": "Deflect:2",
+    //     "HeroHunter": "Bark:1",
+    //     "HeroWarlock": "MagicArmor:1",
+    //     "HeroBarbarian": "MarkOfVerga:4",
+    //     "HeroGuardian": "ExtraAction"
+    //   }
+    {
+      "Rule": "FreeBuffOnCrit",
+      "Config": {
+        "HeroWarlock": "MagicArmor:1",
+        "HeroSorcerer": "MagicShield1",
+        "HeroRogue": "Invisibility",
+        "HeroHunter": "Bark:1",
+        "HeroBarbarian": "MarkOfVerga:4",
+        "HeroBard": "Deflect",
+        "HeroGuardian": "ExtraAction:1"
+      }
+    },
+    {
+      "Rule": "FreeAbilityOnCrit",
+      "Config": {
+        "HeroBard": "DeathFlurry",
+        "HeroBarbarian": "Implosion",
+        "HeroWarlock": "EnemyFrostball",
+        "HeroGuardian": "TelekineticBurst",
+        "HeroRogue": "Blink",
+        "HeroSorcerer": "ShatteringVoice",
+        "HeroHunter": "ScrollElectricity"
+      }
+    },
+    // FreeArmorOnCrit: Each hero gains classic armour on a critical hit (from the level of its Unlock in LevelUp, or from the start).
+    //   "N": +N armour, up to the hero's own max armour.
+    //   "N:max": +N armour, up to max (a max above the hero's own raises it). "1:5" = +1 per crit, 5 at most.
+    //   No duration: the armour stays until hits take it away.
+    // Example:
+    //   {
+    //     "HeroBard": "1",
+    //     "HeroGuardian": "1:5"
+    //   }
+    {
+      "Rule": "FreeArmorOnCrit",
+      "Config": {
+        "HeroBard": "1:5",
+        "HeroGuardian": "1",
+        "HeroHunter": "1:5",
+        "HeroRogue": "1:5",
+        "HeroSorcerer": "1:5",
+        "HeroWarlock": "1:5",
+        "HeroBarbarian": "1:5"
+      }
+    },
+    {
+      "Rule": "FreeActionPointsOnCrit",
+      "Config": ["HeroBard", "HeroGuardian", "HeroHunter", "HeroRogue", "HeroSorcerer", "HeroWarlock", "HeroBarbarian"]
+    }
+  ]
+}

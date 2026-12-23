@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- AscendedRules: a pack of HouseRules rules, loaded next to
+       HouseRules.Essentials. Every rule does one thing, is set in the ruleset
+       JSON and does nothing when the ruleset does not list it. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>AscendedRules</AssemblyName>
+    <RootNamespace>AscendedRules</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>10</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+
+  <!-- ── Where Demeo lives ────────────────────────────────────────────
+       By default the Oculus install below is used. To build elsewhere (Steam,
+       another drive), set the DEMEO_PATH environment variable to the install
+       root, the folder containing BepInEx\ and Demeo_Data\:
+
+           setx DEMEO_PATH "D:\SteamLibrary\steamapps\common\Demeo"
+
+       then reopen Visual Studio, which only reads the environment at startup. -->
+  <PropertyGroup>
+    <DemeoBase Condition="'$(DEMEO_PATH)' != ''">$(DEMEO_PATH)</DemeoBase>
+    <DemeoBase Condition="'$(DemeoBase)' == ''">C:\Program Files\Oculus\Software\Software\resolution-games-demeo\demeorift_release</DemeoBase>
+    <BepInExDir>$(DemeoBase)\BepInEx</BepInExDir>
+    <DemeoManagedDir>$(DemeoBase)\Demeo_Data\Managed</DemeoManagedDir>
+  </PropertyGroup>
+
+  <!-- One clear message instead of a dozen "reference not found" errors. -->
+  <Target Name="CheckDemeoPath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(DemeoManagedDir)\Assembly-CSharp.dll')"
+           Text="Demeo not found under &quot;$(DemeoBase)&quot;. Set the DEMEO_PATH environment variable to the root of your Demeo install (the folder containing BepInEx and Demeo_Data), then reopen Visual Studio." />
+    <Error Condition="!Exists('$(BepInExDir)\plugins\HouseRules.Core.BIE.dll')"
+           Text="HouseRules not found under &quot;$(BepInExDir)\plugins&quot;. Install BepInEx and HouseRules in your Demeo folder before building." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExDir)\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExDir)\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="HouseRules.Core.BIE">
+      <HintPath>$(BepInExDir)\plugins\HouseRules.Core.BIE.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(DemeoManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(DemeoManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(DemeoManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(DemeoManagedDir)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(DemeoManagedDir)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- The VR panel's UI kit. At run time it comes from HouseRules.Configuration, which embeds it. -->
+    <Reference Include="DemeoMods.Common.UI">
+      <HintPath>Libs\DemeoMods.Common.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copies the DLL into BepInEx\plugins after each build. -->
+  <Target Name="DeployPlugin" AfterTargets="Build" Condition="Exists('$(BepInExDir)\plugins')">
+    <Message Text="Deploying $(AssemblyName).dll to $(BepInExDir)\plugins" Importance="high" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(BepInExDir)\plugins" SkipUnchangedFiles="false" />
+  </Target>
+
+</Project>
