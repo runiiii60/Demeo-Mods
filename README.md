@@ -6,7 +6,7 @@ Tools for making your own [Demeo](https://demeogame.com/) game modes with [House
 |---|---|---|
 | [`AscendedRules/`](AscendedRules/) | A BepInEx plugin that adds 21 rules to HouseRules: level progression, scaling enemies, bosses and summons. | 0.9.13 |
 | [`Rulesets/`](Rulesets/) | Volcom Point Progressive, an example game mode that uses every AscendedRules rule. | |
-| [`Workshop/`](Workshop/) | A Windows app to create and edit game modes. | 0.1.4, test version |
+| [`Workshop/`](Workshop/) | A Windows app to create and edit game modes. | 0.1.5, test version |
 
 ## AscendedRules
 

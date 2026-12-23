@@ -5,3 +5,5 @@ header.top,header.top p,nav.tabs a,#deskbar .btn{color:#ffffff}
 /* white text on the filled buttons needs darker colours than the accents */
 .btn.main,.langsw button.on,.chips button.on,.chips button.force{background:#1f7a5f;border-color:#1f7a5f;color:#ffffff}
 .ico.del,#ed-json-chk-b{background:#b23a1c!important;border-color:#b23a1c!important;color:#ffffff}
+/* long property names wrap inside their card instead of pushing the remove button under the next one */
+.vdeck .sttab{width:100%}.vdeck .sttab td:first-child{overflow-wrap:anywhere}.vdeck .sttab .stv{width:5em}

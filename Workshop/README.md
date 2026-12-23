@@ -2,7 +2,7 @@
 
 A Windows app to create and edit Demeo game modes for HouseRules and AscendedRules. It works offline and has nothing to install.
 
-**Version 0.1.4, test version.**
+**Version 0.1.5, test version.**
 
 ## What it does
 
