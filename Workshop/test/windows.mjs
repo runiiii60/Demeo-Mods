@@ -15,7 +15,8 @@ if (!browser) {
   console.log('FAIL the app did not answer', reason, existsSync(log) ? readFileSync(log, 'utf8') : '');
   process.exit(1);
 }
-const page = browser.contexts()[0].pages()[0];
+const context = browser.contexts()[0];
+const page = context.pages()[0] || await context.waitForEvent('page');
 const early = [];
 page.on('pageerror', e => early.push('FAIL page error ' + e.message));
 await page.reload();

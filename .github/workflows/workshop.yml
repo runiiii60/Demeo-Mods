@@ -31,6 +31,7 @@ jobs:
           New-Item $policy -Force | New-ItemProperty -Name 'DemeoModsWorkshop.exe' -Value '--remote-debugging-port=9222' | Out-Null
           cd Workshop/test
           npm install --no-save --no-package-lock playwright-core@1.66.1
+          '' > ../../report.txt
           node windows.mjs ../../out/DemeoModsWorkshop.exe ../../out/windows.png | Tee-Object ../../report.txt
           $code = $LASTEXITCODE
           Get-Content ../../report.txt | Select-String FAIL | ForEach-Object { "::error::$_" }
