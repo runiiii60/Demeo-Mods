@@ -44,7 +44,8 @@ jobs:
         with: { name: windows-picture, path: 'out/windows.png' }
 
   mac:
-    runs-on: macos-latest
+    # Intel: GitHub often runs out of Apple silicon machines; the app is built for both
+    runs-on: macos-15-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
