@@ -15,7 +15,6 @@
 //     loads the copy's own) is the keyholder's; the other pieces of its kind
 //     keep the kind's data. With StartHealth set, the party auto-balance is
 //     rescaled so StartHealth is the health with 4 heroes (less with fewer).
-//   - SummonOnDeath moved to ExtendedRules (SummonOnDeathHardcoded) on 18 Dec 2026.
 //
 // The copy is made with MemberwiseClone: it shares the kind's native Unity
 // object, which is never destroyed while a game runs.

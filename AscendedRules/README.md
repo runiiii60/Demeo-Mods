@@ -8,7 +8,7 @@ See the [HouseRules.Essentials readme](https://github.com/orendain/DemeoMods/blo
 
 ## Installation
 
-- Requires the BepInEx build of [HouseRules](https://github.com/orendain/DemeoMods/releases) (HouseRules 2.0 or later, Demeo 1.39 or later).
+- Requires [Demeo Revolutions](https://github.com/TheGrayAlien/DemeoMods/releases), TheGrayAlien's enhanced version of HouseRules (Demeo 1.39 or later).
 - Copy `AscendedRules.dll` into `<GAME_DIR>/BepInEx/plugins/`.
 - Start Demeo. The BepInEx log shows `AscendedRules v0.9.13 loaded, 21 of 21 rules registered.`
 - A ruleset that uses no AscendedRules rule plays exactly as if the mod were not installed.

@@ -2,7 +2,7 @@
 //  AscendedRules — RiftCorruptionLookHardcoded.cs
 // ============================================================
 //
-// Two state rules:
+// One state rule:
 //
 //   - BornWithState: the listed pieces are born with these states and
 //     keep them for good. Every piece, at level start or summoned later, is
@@ -14,13 +14,6 @@
 //     pieces the turns left are put back after each tick and the tick reports
 //     "keep". The states are the game's own: Frozen stops a piece from acting,
 //     Overcharge counters the hits (effectsCausingCounterDamage).
-//   - EnemyStatesByLevel (ExtendedRules, through the Tiers hook): the same, for enemies born once the heroes reach a
-//     level tier (states added to BornWithState's, kept the same way).
-//   - OverchargeCounter (moved to ExtendedRules' OverchargeCounterHardcoded on 18 Dec 2026): what hitting an Overcharged piece costs
-//     (CounterDamage.CalculateCounterDamageAmount), the charge a hero takes when
-//     hitting one in melee, and the charge an enemy creature takes when hitting
-//     a hero (Damage.DealDamage). A piece Overcharged for good by
-//     ChargeOnCast counts like a born one.
 //
 // Patches: Prefix on Boardgame.PieceSpawner.CreatePieceInternal
 //          Prefix + Postfix on Boardgame.BoardEntities.StatusEffect.Tick
@@ -70,10 +63,9 @@ namespace AscendedRules.Internal
 
         private static readonly EffectStateType[] None = new EffectStateType[0];
 
-        // The states a piece is born with and keeps for good (BornWithState, plus EnemyStatesByLevel's tiers).
+        // The states a piece is born with and keeps for good (BornWithState, plus an add-on's tiers).
         // shortcut: a tier state the piece got later from something else is kept for good too; rare, tiers hold buffs.
-        // Set by ExtendedRules: EnemyStatesByLevel's tier states (null when it is off), and the pieces
-        // ChargeOnCast keeps Overcharged for good.
+        // Hooks for an add-on: more states by level tier (null when off), and the pieces kept Overcharged for good.
         internal static Func<BoardPieceId, Team, bool, IList<EffectStateType>?>? Tiers;
         internal static Func<Piece, bool>? PermanentCharge;
 

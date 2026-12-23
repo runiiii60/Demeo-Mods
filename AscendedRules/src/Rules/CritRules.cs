@@ -44,8 +44,8 @@ namespace AscendedRules.Rules
         public override string Description => "Heroes gain armor on a critical hit";
     }
 
-    // The patch FreeBuffOnCrit and FreeArmorOnCrit ride on. ExtendedRules' CritBonus and CritCard
-    // hook in before and after them (BeforeBuffs / AfterBuffs), so the order stays the one of the old single DLL.
+    // The patch FreeBuffOnCrit and FreeArmorOnCrit ride on. An add-on
+    // can hook in before and after them (BeforeBuffs / AfterBuffs).
     internal static class CritHook
     {
         internal static Action<Piece, int>? BeforeBuffs, AfterBuffs;

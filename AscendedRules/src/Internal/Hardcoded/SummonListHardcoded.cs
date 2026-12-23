@@ -2,15 +2,12 @@
 //  AscendedRules — SummonListHardcoded.cs
 // ============================================================
 //
-// What a summoning ability brings, for the rules that the JSON alone cannot
+// What a summoning ability brings, for the rule that the JSON alone cannot
 // express (AbilityRandomPieceList of HouseRules works neither per caster nor
 // per number):
 //
-//   - SummonList (ExtendedRules, through the External hook): for a caster (PieceSpec key, "RatKing:Dead"...) and
-//     one of its abilities, the exact list of pieces summoned, or pieces added
-//     to the ability's random list, or a new random list.
-//   - PieceAbilitySummonList (Ascended): the exact list only, with OncePerGame,
-//     Caps and MaxDistance; no :Alive / :Dead keys. SummonList comes first.
+//   - PieceAbilitySummonList: the exact list, with OncePerGame,
+//     Caps and MaxDistance; no :Alive / :Dead keys.
 //
 // The abilities are shared by every piece, so their spawn fields are switched
 // only for the duration of GameplaySequence.GetAbilityPieceSpawnSettings, then
@@ -41,7 +38,7 @@ namespace AscendedRules.Internal
 
         private static MethodInfo? _getAbility, _setSpawnPiece;
 
-        // Set by ExtendedRules: SummonList's entry for this caster and ability (null = none). It comes before PieceAbilitySummonList.
+        // Hook for an add-on: its entry for this caster and ability (null = none). It comes before PieceAbilitySummonList.
         internal static Func<Piece, AbilityKey, SummonEntry?>? External;
         private static FieldInfo? _attacker;
 

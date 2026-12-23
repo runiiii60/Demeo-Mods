@@ -1,0 +1,7 @@
+/* Dark grey theme with white text. Loaded after the page's own style, which it overrides. */
+:root{--bg:#1e1e1e;--panel:#2a2a2a;--panel2:#232323;--ink:#ffffff;--mute:#bdbdbd;--line:#444444;--stone:#383838;--chip:#383838}
+.badge.xt{background:#444444;color:#ffffff}
+header.top,header.top p,nav.tabs a,#deskbar .btn{color:#ffffff}
+/* white text on the filled buttons needs darker colours than the accents */
+.btn.main,.langsw button.on,.chips button.on,.chips button.force{background:#1f7a5f;border-color:#1f7a5f;color:#ffffff}
+.ico.del,#ed-json-chk-b{background:#b23a1c!important;border-color:#b23a1c!important;color:#ffffff}

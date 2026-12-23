@@ -33,7 +33,7 @@ namespace AscendedRules.Rules
         public float Curve = 1f;
 
         // Scale as a party at MaxAverageLevel from the very first spawn (heroes that
-        // start at max level, StartLevel).
+        // start at max level).
         public bool AssumeMaxLevel;
 
         // Fixed values for these creatures instead of the scaled ones.

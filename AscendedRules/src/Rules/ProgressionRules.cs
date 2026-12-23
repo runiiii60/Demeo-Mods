@@ -258,7 +258,7 @@ namespace AscendedRules.Rules
             return string.Join(" ", texts);
         }
 
-        // Set by ExtendedRules: StartLevel's level (0 = off), and whether HeroSummonList sets this summon's stats itself.
+        // Hooks for an add-on: the heroes' first level (0 = off), and whether it sets this summon's stats itself.
         internal static Func<int>? StartLevel;
         internal static Func<BoardPieceId, bool>? HeroSummonSetsStats;
 
@@ -267,7 +267,7 @@ namespace AscendedRules.Rules
             if (!Active || __result == null) return;
             if (!__result.IsPlayer())
             {
-                // HeroSummonList sets its stats after this postfix and gives the bonus itself.
+                // An add-on sets its stats after this postfix and gives the bonus itself.
                 if (__result.Team == TeamData.PVE_PLAYER_TEAM
                     && HeroSummonSetsStats?.Invoke(__result.boardPieceId) != true)
                     BuffNewMinion(__result);
@@ -322,7 +322,7 @@ namespace AscendedRules.Rules
             ApplyCosts(piece);
         }
 
-        // First turn of a hero: the starting knockdowns, then StartLevel.
+        // First turn of a hero: the starting knockdowns, then the first level.
         private static void FirstTurn(Piece hero, GameContext game)
         {
             if (_startKnockdowns.Add(hero.networkID) && Config.StartKnockdowns != 0 && Level(hero) == 1)

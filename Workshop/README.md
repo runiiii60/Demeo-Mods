@@ -1,3 +1,27 @@
 # Workshop
 
-An app to create and edit Demeo game modes for HouseRules and AscendedRules. It is in development; nothing to download yet.
+A Windows app to create and edit Demeo game modes for HouseRules and AscendedRules. It works offline and has nothing to install.
+
+**Version 0.1.4, test version.**
+
+## What it does
+
+- Edit a mode: rules, decks and cards, stats, scaling, perks and levels, or the JSON itself. Errors are shown as you type.
+- Generate a random mode.
+- Read the game's logs and spot known errors.
+- Look up every rule, piece and ability of the game.
+
+The interface is in French or English (FR / EN button, top right).
+
+## Install
+
+1. Download [**DemeoModsWorkshop.exe**](https://github.com/runiiii60/Demeo-Mods/raw/master/Workshop/DemeoModsWorkshop.exe) and run it. It is not signed, so Windows may show a warning: click *More info*, then *Run anyway*.
+2. In *Settings* (*Paramètres*), choose your game folder: Meta / Oculus or Steam.
+
+It needs Windows 10 or 11, 64-bit, with Microsoft Edge WebView2, which is normally already there.
+
+A mode opened from your `HouseRules` folder is saved there automatically while you edit it. The previous version is kept in `HouseRules/_backup_atelier`.
+
+Game modes made with it may use rules from [Demeo Revolutions](https://github.com/TheGrayAlien/DemeoMods/releases), TheGrayAlien's enhanced version of HouseRules. The editor says so when a mode needs it: the original HouseRules would refuse that mode.
+
+The source code is in [`src/`](src/).

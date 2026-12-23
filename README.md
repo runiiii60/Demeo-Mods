@@ -6,7 +6,7 @@ Tools for making your own [Demeo](https://demeogame.com/) game modes with [House
 |---|---|---|
 | [`AscendedRules/`](AscendedRules/) | A BepInEx plugin that adds 21 rules to HouseRules: level progression, scaling enemies, bosses and summons. | 0.9.13 |
 | [`Rulesets/`](Rulesets/) | Volcom Point Progressive, an example game mode that uses every AscendedRules rule. | |
-| [`Workshop/`](Workshop/) | An app to create and edit game modes. | In development |
+| [`Workshop/`](Workshop/) | A Windows app to create and edit game modes. | 0.1.4, test version |
 
 ## AscendedRules
 
@@ -38,7 +38,7 @@ Every rule is set in the ruleset JSON, and only the host needs the mod. Installa
 
 ## Installation
 
-1. Install the BepInEx build of [HouseRules](https://github.com/orendain/DemeoMods/releases).
+1. Install [Demeo Revolutions](https://github.com/TheGrayAlien/DemeoMods/releases), TheGrayAlien's enhanced version of HouseRules. The example ruleset uses its rules: the original HouseRules would refuse it.
 2. Download `AscendedRules.dll` from the [releases](../../releases) and copy it into the game's `BepInEx/plugins/` folder.
 3. Copy a ruleset `.json` (your own, or the one in `Rulesets/`) into the game's `HouseRules/` folder.
 4. Start Demeo and pick your ruleset from the HouseRules menu.

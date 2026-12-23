@@ -3,9 +3,7 @@
 // ============================================================
 //
 // Summons and death abilities. The summons go through
-// Internal\Hardcoded\SummonListHardcoded (and HeroRiftAlliesHardcoded for the
-// heroes' rifts); the abilities' own data (overkill flags, lamps' death
-// abilities) is changed when the ruleset starts and put back when it ends.
+// Internal\Hardcoded\SummonListHardcoded.
 
 namespace AscendedRules.Rules
 {
@@ -60,9 +58,9 @@ namespace AscendedRules.Rules
         public int MaxDistance;
     }
 
-    // Ascended's SummonList (18 Dec 2026): what a summoning ability brings when this piece uses it,
+    // What a summoning ability brings when this piece uses it,
     // alive and dying alike. Keys: a piece, optionally ":Keyholder", ":Heroes" or ":Enemies";
-    // ":Alive" and ":Dead" are not read. A piece listed in SummonList too follows SummonList.
+    // ":Alive" and ":Dead" are not read.
     // Not for SpawnTombstone, SpawnExplodingBarrel (they freeze the game) or SummoningRiftFusion.
     //   { "Rule": "PieceAbilitySummonList", "Config": {
     //       "RootLord": { "SpawnBossMinions": { "Pieces": ["RootCreeper", "RootCreeper", "RootBeast", "RootBeast"] } },

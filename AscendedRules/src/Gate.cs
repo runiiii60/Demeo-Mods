@@ -34,7 +34,7 @@ namespace AscendedRules
 
         internal static void Init(Action<Harmony>[] patches) => _patches = patches;
 
-        // ExtendedRules' patches, applied after these ones by the same gate.
+        // An add-on's patches, applied after these ones by the same gate.
         internal static void AddPatches(Action<Harmony>[] more) => _patches = _patches.Concat(more).ToArray();
 
         internal static void RuleOn(object rule)

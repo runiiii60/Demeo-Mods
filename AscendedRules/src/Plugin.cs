@@ -11,10 +11,7 @@
 //
 // To add a rule: one file under Rules\, then one line in the list below.
 //
-// Since 0.9.11 (18 Dec 2026) the DLL holds only the shared rules. ruNIIII's own
-// rules are in ExtendedRules.dll, which needs this DLL: it reaches the internals
-// below (InternalsVisibleTo) and plugs into a few hooks (CritHook, SummonListHardcoded.External,
-// RiftCorruptionLookHardcoded.Tiers / PermanentCharge, LevelUpRule.StartLevel / HeroSummonSetsStats).
+// An add-on DLL can reach the internals (InternalsVisibleTo below) and plug into a few hooks.
 
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ExtendedRules")]
 
@@ -74,7 +71,7 @@ namespace AscendedRules
         };
 
         // The game patches, applied by Gate while a ruleset uses AscendedRules (rule patches first).
-        // ExtendedRules adds its own with Gate.AddPatches.
+        // An add-on adds its own with Gate.AddPatches.
         private static readonly Action<Harmony>[] Patches =
         {
             PieceSpec.Patch,
