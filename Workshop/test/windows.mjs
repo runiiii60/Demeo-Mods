@@ -17,6 +17,7 @@ if (!browser) {
 }
 const context = browser.contexts()[0];
 const page = context.pages()[0] || await context.waitForEvent('page');
+await page.waitForURL('https://atelier.invalid/**'); // its first page is loading
 const early = [];
 page.on('pageerror', e => early.push('FAIL page error ' + e.message));
 await page.reload();
