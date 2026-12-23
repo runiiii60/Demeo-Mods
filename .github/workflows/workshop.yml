@@ -1,5 +1,5 @@
 # Builds the Workshop on real Windows and macOS machines, runs it there (Workshop/test/smoke.js),
-# and, when both pass on master, replaces the two downloads of the repository.
+# and, on master, replaces the download of each system that passes.
 name: Workshop
 on:
   push:
@@ -44,8 +44,7 @@ jobs:
         with: { name: windows-picture, path: 'out/windows.png' }
 
   mac:
-    # Intel: GitHub often runs out of Apple silicon machines; the app is built for both
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -85,18 +84,21 @@ jobs:
 
   publish:
     needs: [windows, mac]
-    if: github.ref == 'refs/heads/master'
+    # not tied to each other: GitHub sometimes has no Mac free and cancels that job
+    if: ${{ !cancelled() && github.ref == 'refs/heads/master' && (needs.windows.result == 'success' || needs.mac.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: needs.windows.result == 'success'
         with: { name: windows, path: Workshop }
       - uses: actions/download-artifact@v4
+        if: needs.mac.result == 'success'
         with: { name: mac, path: Workshop-Mac }
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add Workshop/DemeoModsWorkshop.exe Workshop-Mac/DemeoModsWorkshop-Mac.zip
+          git add Workshop Workshop-Mac
           git diff --cached --quiet || { git commit -m "Workshop: downloads rebuilt from ${GITHUB_SHA::7}"; git push; }
