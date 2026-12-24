@@ -1209,7 +1209,7 @@
         "DruidArcher": ["Patrol", "AttackAndRetreat", "RangedAttackHighPrio"],
         "JeweledScarab": ["AttackAndRetreat", "SpawnPiece"],
         "MotherCy": ["MotherCyBossBehaviour", "RangedSpellCaster", "AttackPlayer", "SpawnPiece"],
-        "RootLord": ["RangedAttackHighPrio", "RangedSpellCaster", "SpawnPiece", "Patrol", "AttackPlayer"]
+        "RootLord": ["RootLordBehaviour", "SpawnPiece", "RangedSpellCaster", "Patrol", "AttackPlayer"]
       }
     },
     // SpendAllActionPoints: These pieces keep playing while they have AP left instead of ending their turn after an attack (piece or piece:Keyholder).
