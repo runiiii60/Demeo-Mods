@@ -150,7 +150,7 @@ class MainForm : Form
 
     string AskSavePath(string name)
     {
-        using (var d = new SaveFileDialog { FileName = name, Filter = Program.T("Mode HouseRules", "HouseRules game mode") + " (*.json)|*.json", DefaultExt = "json" })
+        using (var d = new SaveFileDialog { FileName = name, Filter = Program.T("Mode HouseRules", "HouseRules ruleset") + " (*.json)|*.json", DefaultExt = "json" })
             return d.ShowDialog(this) == DialogResult.OK ? d.FileName : null;
     }
 

@@ -1,13 +1,13 @@
 # Demeo Mods by ruNIIII
 
-Tools for making your own [Demeo](https://demeogame.com/) game modes with [HouseRules](https://github.com/orendain/DemeoMods).
+Tools for making your own [Demeo](https://demeogame.com/) rulesets with [HouseRules](https://github.com/orendain/DemeoMods).
 
 | Folder | What it is | Status |
 |---|---|---|
 | [`AscendedRules/`](AscendedRules/) | A BepInEx plugin that adds 21 rules to HouseRules: level progression, scaling enemies, bosses and summons. | 0.9.13 |
-| [`Rulesets/`](Rulesets/) | Volcom Point Progressive, an example game mode that uses every AscendedRules rule. | |
-| [`Demeo-Workshop/`](Demeo-Workshop/) | A Windows app to create and edit game modes. | 0.1.8, test version |
-| [`Demeo-Workshop-Mac/`](Demeo-Workshop-Mac/) | The same app for macOS. | 0.1.8, test version |
+| [`Rulesets/`](Rulesets/) | Volcom Point Progressive, an example ruleset that uses every AscendedRules rule. | |
+| [`Demeo-Workshop/`](Demeo-Workshop/) | A Windows app to create and edit rulesets. | 0.1.9, test version |
+| [`Demeo-Workshop-Mac/`](Demeo-Workshop-Mac/) | The same app for macOS. | 0.1.9, test version |
 
 ## AscendedRules
 

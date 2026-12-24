@@ -1,6 +1,6 @@
 # AscendedRules
 
-A collection of rules for HouseRules, built to make progressive game modes for Demeo: heroes that level up, enemies that scale with them, configurable bosses and summons.
+A collection of rules for HouseRules, built to make progressive rulesets for Demeo: heroes that level up, enemies that scale with them, configurable bosses and summons.
 
 AscendedRules is a BepInEx plugin that adds its rules to HouseRules. Every rule is configured from the ruleset JSON, exactly like the HouseRules.Essentials rules, and every rule is multiplayer safe: only the host needs the mod.
 

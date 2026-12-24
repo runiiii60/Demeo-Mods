@@ -2,7 +2,7 @@
 
 The [Workshop](../Demeo-Workshop/) as a Mac app: the same tabs, the same functions, in French or English. It works offline and has nothing else to install.
 
-**Version 0.1.8, test version.** For macOS 13 or later, on Apple silicon and Intel.
+**Version 0.1.9, test version.** For macOS 13 or later, on Apple silicon and Intel.
 
 The [user guide](../Demeo-Workshop/GUIDE.md) explains every function, for both systems.
 
@@ -12,7 +12,7 @@ The [user guide](../Demeo-Workshop/GUIDE.md) explains every function, for both s
 2. Open the app. It is not signed with an Apple developer account, so macOS blocks it the first time: go to *System Settings > Privacy & Security*, scroll down and click *Open Anyway*.
 3. In *Settings* (*Paramètres*), check your game folder. The app looks in the usual Steam folder: `~/Library/Application Support/Steam/steamapps/common/Demeo`.
 
-The app edits game modes; it does not add mods to the game. Whether BepInEx and HouseRules run in the Mac version of Demeo has not been tested. Without them, you can still create modes here and use them on a Windows PC.
+The app edits rulesets; it does not add mods to the game. Whether BepInEx and HouseRules run in the Mac version of Demeo has not been tested. Without them, you can still create rulesets here and use them on a Windows PC.
 
 ## Build
 

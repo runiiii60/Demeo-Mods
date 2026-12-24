@@ -1,17 +1,17 @@
 # Demeo Workshop: user guide
 
-Demeo Workshop is a free app for Windows and macOS to create and edit Demeo game modes, without writing code. This guide covers version 0.1.8.
+Demeo Workshop is a free app for Windows and macOS to create and edit rulesets for Demeo, without writing code. A ruleset is a custom game mode, played with HouseRules. This guide covers version 0.1.9.
 
 - [What it does](#what-it-does)
-  - [What a mode needs in the game](#what-a-mode-needs-in-the-game)
+  - [What a ruleset needs in the game](#what-a-ruleset-needs-in-the-game)
 - [Install and first start](#install-and-first-start)
   - [Windows 10 or 11 (64-bit)](#windows-10-or-11-64-bit)
   - [macOS 13 or later](#macos-13-or-later)
   - [Set your game folder](#set-your-game-folder)
 - [Quick start](#quick-start)
-  - [Change a mode you already have](#change-a-mode-you-already-have)
-  - [Get a random mode in one click](#get-a-random-mode-in-one-click)
-- [Modes](#modes)
+  - [Change a ruleset you already have](#change-a-ruleset-you-already-have)
+  - [Get a random ruleset in one click](#get-a-random-ruleset-in-one-click)
+- [Rulesets](#rulesets)
 - [Editor](#editor)
   - [Left column](#left-column)
   - [Rules](#rules)
@@ -22,7 +22,7 @@ Demeo Workshop is a free app for Windows and macOS to create and edit Demeo game
   - [JSON](#json)
 - [Saving, backups and sharing](#saving-backups-and-sharing)
   - [Get an old version back](#get-an-old-version-back)
-  - [Share a mode](#share-a-mode)
+  - [Share a ruleset](#share-a-ruleset)
 - [Generator](#generator)
   - [Rules to add](#rules-to-add)
   - [Boxes to tick](#boxes-to-tick)
@@ -36,30 +36,30 @@ Demeo Workshop is a free app for Windows and macOS to create and edit Demeo game
 
 ## What it does
 
-A game mode is one `.json` file in the `HouseRules` folder of the game. It holds a list of rules, such as monster stats, start cards or maps. The Workshop opens, checks and writes that file for you.
+A ruleset (a custom game mode) is one `.json` file in the `HouseRules` folder of the game. It holds a list of rules, such as monster stats, start cards or maps. The Workshop opens, checks and writes that file for you.
 
 | Tab | Use it to |
 | --- | --- |
-| Editor | Change a mode and check it for errors |
-| Generator | Create a random mode that HouseRules can load |
+| Editor | Change a ruleset and check it for errors |
+| Generator | Create a random ruleset that HouseRules can load |
 | Log analysis | Find out why a game went wrong |
-| Modes | See and open the modes installed in your game |
+| Rulesets | See and open the rulesets installed in your game |
 | Reference | Look up rules, monsters, cards and known bugs |
 | Settings | Tell the app where your game is |
 
 The **FR / EN** buttons at the top right change the language of the whole app. The app works offline and sends nothing.
 
-### What a mode needs in the game
+### What a ruleset needs in the game
 
-The app itself needs no mod. To play a mode, the game needs the plugins that its rules come from.
+The app itself needs no mod. To play a ruleset, the game needs the plugins that its rules come from.
 
 | Badge in the app | What the game needs | What it adds |
 | --- | --- | --- |
 | Original HouseRules | [HouseRules](https://github.com/orendain/DemeoMods) | The basic rules |
-| Revolutions | [Demeo Revolutions](https://github.com/TheGrayAlien/DemeoMods/releases), TheGrayAlien’s version of HouseRules | Many more rules, and the Revolutions modes |
+| Revolutions | [Demeo Revolutions](https://github.com/TheGrayAlien/DemeoMods/releases), TheGrayAlien’s version of HouseRules | Many more rules, and the Revolutions rulesets |
 | DLL Ascended | [AscendedRules](https://github.com/runiiii60/Demeo-Mods/releases), on top of Revolutions | Custom levels and perks, scaling enemies, boss rules |
 
-**One missing plugin hides the whole mode.** HouseRules skips a file that contains a rule it does not know, and says nothing in game. The **Needed** line in the Editor shows what each mode requires.
+**One missing plugin hides the whole ruleset.** HouseRules skips a file that contains a rule it does not know, and says nothing in game. The **Needed** line in the Editor shows what each ruleset requires.
 
 ## Install and first start
 
@@ -75,7 +75,7 @@ The app itself needs no mod. To play a mode, the game needs the plugins that its
 2. Open the app. macOS blocks it the first time, because it is not signed with an Apple developer account.
 3. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 
-The Mac app creates and edits modes in the same way. Whether BepInEx and HouseRules run in the Mac version of Demeo has not been tested.
+The Mac app creates and edits rulesets in the same way. Whether BepInEx and HouseRules run in the Mac version of Demeo has not been tested.
 
 ### Set your game folder
 
@@ -87,56 +87,56 @@ Do this once, before anything else.
 
 ## Quick start
 
-### Change a mode you already have
+### Change a ruleset you already have
 
-1. Open **Modes** and click **Copy** next to a mode. You work on a copy, and the original stays as it is.
-2. Type a new name in **Mode name**. Two modes with the same name cannot both load.
+1. Open **Rulesets** and click **Copy** next to a ruleset. You work on a copy, and the original stays as it is.
+2. Type a new name in **Ruleset name**. Two rulesets with the same name cannot both load.
 3. Change what you want in the six Editor tabs.
-4. Look at the counters on the left. Fix every **error**: HouseRules may ignore a mode that has one.
+4. Look at the counters on the left. Fix every **error**: HouseRules may ignore a ruleset that has one.
 5. Click **Save**. The file goes into your `HouseRules` folder.
-6. Restart the game and pick the mode in the HouseRules menu.
+6. Restart the game and pick the ruleset in the HouseRules menu.
 
-### Get a random mode in one click
+### Get a random ruleset in one click
 
 1. Open **Generator** and click **Generate**.
 2. Read **What was done** on the right. Click **Roll again** if you want another one.
 3. Click **Export JSON** to put it in your game, or **Open in the editor** to adjust it first.
 
-## Modes
+## Rulesets
 
-This tab lists the modes found in your `HouseRules` folder and in its `ExampleRulesets` subfolder. The app reads them again every 2 minutes, or when you click **Re-read the HouseRules folder**.
+This tab lists the rulesets found in your `HouseRules` folder and in its `ExampleRulesets` subfolder. The app reads them again every 2 minutes, or when you click **Re-read the HouseRules folder**.
 
-Each line shows the number of rules, the errors and warnings, and the plugin the mode needs.
+Each line shows the number of rules, the errors and warnings, and the plugin the ruleset needs.
 
-![The Modes tab: each installed mode with its rules, status and buttons](guide/modes.png)
+![The Rulesets tab: each installed ruleset with its rules, status and buttons](guide/rulesets.png)
 
 | Button | What it does |
 | --- | --- |
 | Open | Opens the file itself. Your changes are then saved into it automatically. |
 | Copy | Opens a copy with a new name. The original file is not touched. |
-| Generate from | Uses the mode as the starting template of the Generator. |
+| Generate from | Uses the ruleset as the starting template of the Generator. |
 
 ## Editor
 
-The left column describes the mode and holds the main buttons. The six tabs on the right change its content. They all edit the same mode: a change in one shows up in the others. **Undo**, at the top, takes back your last 50 changes.
+The left column describes the ruleset and holds the main buttons. The six tabs on the right change its content. They all edit the same ruleset: a change in one shows up in the others. **Undo**, at the top, takes back your last 50 changes.
 
-![The Editor: mode name, counters and buttons on the left, rules on the right](guide/editor.png)
+![The Editor: ruleset name, counters and buttons on the left, rules on the right](guide/editor.png)
 
 ### Left column
 
 | Item | What it does |
 | --- | --- |
-| Mode name, Description | The texts shown in the HouseRules menu |
-| No DLL | Warns you when a rule needs AscendedRules.dll. Tick it for a mode meant for players who do not have it. |
+| Ruleset name, Description | The texts shown in the HouseRules menu |
+| No DLL | Warns you when a rule needs AscendedRules.dll. Tick it for a ruleset meant for players who do not have it. |
 | Errors, warnings, rules | Click a number to go to the next error, the next warning or the rule list |
-| Needed | The plugins this mode requires |
-| Estimated difficulty | A score out of 10, compared with your installed modes. Click it for details. |
-| Save | Writes the mode into the `HouseRules` folder |
+| Needed | The plugins this ruleset requires |
+| Estimated difficulty | A score out of 10, compared with your installed rulesets. Click it for details. |
+| Save | Writes the ruleset into the `HouseRules` folder |
 | Copy JSON, Download JSON | Copies the file, or saves it wherever you like, for example to share it |
-| New | Starts an empty mode |
+| New | Starts an empty ruleset |
 | Full JSON | Opens the JSON tab |
-| Convert to a progressive mode | Creates a copy where heroes level up. See **Perks and Leveling** below. |
-| Import a file | Opens a `.json` mode from anywhere on your computer |
+| Convert to a progressive ruleset | Creates a copy where heroes level up. See **Perks and Leveling** below. |
+| Import a file | Opens a `.json` ruleset from anywhere on your computer |
 
 ### Rules
 
@@ -144,12 +144,12 @@ Each rule is one line. Click it to open its sheet, with an explanation, its sett
 
 - **Add a rule:** type its name, an effect or a keyword in the search box, then pick it in the list.
 - **Delete a rule:** click the red bin.
-- **Close a sheet:** click ✕. The rule stays in the mode.
-- **Dots:** red is an error that can stop the mode from loading, yellow is a trap, blue is a rule that needs a plugin, green is fine.
+- **Close a sheet:** click ✕. The rule stays in the ruleset.
+- **Dots:** red is an error that can stop the ruleset from loading, yellow is a trap, blue is a rule that needs a plugin, green is fine.
 
 ### Decks and cards
 
-This tab changes most of a mode without touching a rule.
+This tab changes most of a ruleset without touching a rule.
 
 ![Decks and cards: the monsters of each part of each floor](guide/decks.png)
 
@@ -181,15 +181,15 @@ HP, armor, attack and movement of each monster and hero. Grey numbers are the va
 | Card mana | How much mana heroes gain from attacks and from recycling cards |
 | Monster spawns | How many monsters appear, and the wave around the boss |
 
-A rise that follows the heroes’ level needs a progressive mode. That option and **Monster spawns** both need AscendedRules.
+A rise that follows the heroes’ level needs a progressive ruleset. That option and **Monster spawns** both need AscendedRules.
 
 ![Scaling: enemy strength, card mana and monster spawns](guide/scaling.png)
 
 ### Perks and Leveling
 
-This tab builds modes where heroes level up during the game. It needs AscendedRules. If the plugin is missing, the tab shows a download link and a **Check again** button.
+This tab builds rulesets where heroes level up during the game. It needs AscendedRules. If the plugin is missing, the tab shows a download link and a **Check again** button.
 
-To start from an existing mode, click **Convert to a progressive mode**. You get a copy with **10 empty levels**. The original mode is not changed.
+To start from an existing ruleset, click **Convert to a progressive ruleset**. You get a copy with **10 empty levels**. The original ruleset is not changed.
 
 1. Choose how heroes level up. **Mana Base** gives a level each time the mana bar fills up. **Point Base** gives a level every 100 points, earned by actions.
 2. Set the number of levels, 15 at most, and the points per action if you use Point Base.
@@ -208,22 +208,22 @@ The whole file as text, for people who prefer to edit it directly. Click **Check
 
 ## Saving, backups and sharing
 
-**A mode opened with Open saves itself** about 2 seconds after each change. The text next to **Save** tells you when it was done. A new, copied, converted or generated mode has no file yet: click **Save** once, and it then saves itself too.
+**A ruleset opened with Open saves itself** about 2 seconds after each change. The text next to **Save** tells you when it was done. A new, copied, converted or generated ruleset has no file yet: click **Save** once, and it then saves itself too.
 
 Automatic saving stops in these cases, and the app says why:
 
-- The mode has an error. The file keeps the last version without errors.
-- You changed the mode’s name. **Save** then creates a new file and keeps the old one.
+- The ruleset has an error. The file keeps the last version without errors.
+- You changed the ruleset’s name. **Save** then creates a new file and keeps the old one.
 - You typed in the JSON tab and have not clicked **Apply**.
-- Another program changed the file since you opened it. Open the mode again from **Modes**.
+- Another program changed the file since you opened it. Open the ruleset again from **Rulesets**.
 
 ### Get an old version back
 
 Each time you click Save, and at the first automatic save of a session, the app copies the previous file to `HouseRules/_backup_atelier`, with the date and time in its name. To go back, click **Import a file** and choose that copy.
 
-The app asks before replacing a different mode that has the same file name.
+The app asks before replacing a different ruleset that has the same file name.
 
-### Share a mode
+### Share a ruleset
 
 1. Click **Download JSON** and send the file.
 2. The other player puts it in their own `HouseRules` folder, or opens it with **Import a file** and clicks **Save**.
@@ -231,18 +231,18 @@ The app asks before replacing a different mode that has the same file name.
 
 ## Generator
 
-The Generator builds a mode from values already used in working modes, then checks it before showing it to you. It never changes the HP, attack or abilities of monsters at random.
+The Generator builds a ruleset from values already used in working rulesets, then checks it before showing it to you. It never changes the HP, attack or abilities of monsters at random.
 
-![The Generator: options on the left, the generated mode on the right](guide/generator.png)
+![The Generator: options on the left, the generated ruleset on the right](guide/generator.png)
 
 | Option | Choices |
 | --- | --- |
-| Starting template | None, a clean base, or one of your installed modes |
+| Starting template | None, a clean base, or one of your installed rulesets |
 | Map biome | Forest, Elven, Madness (Town), Sewers, Desert, or all five mixed |
 | Number of maps | 3, 2 or 1 (2 and 1 need Revolutions) |
 | Difficulty | Easy, Medium, Hard |
 | Amount of randomness | Light, Medium, Strong |
-| Mode size | Compact (10–15 rules), Medium (18–26), Large (28–39) or Random |
+| Ruleset size | Compact (10–15 rules), Medium (18–26), Large (28–39) or Random |
 | Floor content | Exact numbers of items per floor. **Auto** lets the app decide. |
 | Base cards | Keep, remove or replace each hero’s basic card |
 
@@ -263,11 +263,11 @@ Click a rule to change its state: dotted means random, filled means always, stru
 
 ### The result
 
-The right side shows the name, the estimated difficulty, the check result and the list of what was done. **Export JSON** saves the mode into your game, and **Open in the editor** lets you change it.
+The right side shows the name, the estimated difficulty, the check result and the list of what was done. **Export JSON** saves the ruleset into your game, and **Open in the editor** lets you change it.
 
 ## Log analysis
 
-Use this tab when a mode is missing from the menu, or when a game froze or crashed. The game writes what happens in two files, and the app reads them for you.
+Use this tab when a ruleset is missing from the menu, or when a game froze or crashed. The game writes what happens in two files, and the app reads them for you.
 
 1. Right after the problem, click **Read the game’s LogOutput.log**. The game replaces this file each time it starts.
 2. If the game froze, also click **Read Player.log**.
@@ -275,9 +275,9 @@ Use this tab when a mode is missing from the menu, or when a game froze or crash
 
 You can also choose files, drop them on the page, or paste a piece of a log that someone sent you.
 
-The analysis shows the mode that was played, the modes that were refused and why, the known bugs it recognised, and the errors grouped together. When it knows a safe correction, it offers to fix the mode.
+The analysis shows the ruleset that was played, the rulesets that were refused and why, the known bugs it recognised, and the errors grouped together. When it knows a safe correction, it offers to fix the ruleset.
 
-![Log analysis: the mode played and the known bugs recognised](guide/logs.png)
+![Log analysis: the ruleset played and the known bugs recognised](guide/logs.png)
 
 ### What the workshop learned from your games
 
@@ -294,7 +294,7 @@ Four searchable pages. The app opens the last one you used.
 | --- | --- |
 | Rules | The 124 rules, with their format and examples. Filter them by plugin. |
 | Game data | The values of the base game: HP, attack and abilities of 146 pieces, cards, floors and levels |
-| Knowledge | 20 articles on how modes work. Start with **The essentials in 20 rules**. |
+| Knowledge | 20 articles on how rulesets work. Start with **The essentials in 20 rules**. |
 | Known bugs | 42 sheets with the symptom, the cause and the fix |
 
 ## Settings
@@ -315,8 +315,8 @@ Four searchable pages. The app opens the last one you used.
 
 | Problem | What to do |
 | --- | --- |
-| The Modes tab is empty | Check the game folder in **Settings**. It must contain `HouseRules`. |
-| The mode does not appear in the game | Restart the game. Then check the errors in the Editor, the plugins listed in **Needed**, and that no other mode has the same name. |
+| The Rulesets tab is empty | Check the game folder in **Settings**. It must contain `HouseRules`. |
+| The ruleset does not appear in the game | Restart the game. Then check the errors in the Editor, the plugins listed in **Needed**, and that no other ruleset has the same name. |
 | My changes do not reach the game | Read the text next to **Save**, then restart the game. |
 | The game freezes on a floor | Read both logs in **Log analysis**. Often a monster deck has no **0** entry. |
 | Perks and Leveling asks for AscendedRules.dll | Install it in `BepInEx/plugins`, then click **Check again**. |
@@ -325,8 +325,8 @@ Four searchable pages. The app opens the last one you used.
 
 ### Limits of this test version
 
-- The app checks a mode against known rules and bugs. A mode without errors can still be unbalanced or behave oddly, so test it in game.
+- The app checks a ruleset against known rules and bugs. A ruleset without errors can still be unbalanced or behave oddly, so test it in game.
 - The app does not install HouseRules, Revolutions or AscendedRules.
 - It does not update itself. Download the latest version from [GitHub](https://github.com/runiiii60/Demeo-Mods/tree/master/Demeo-Workshop).
 
-Report a problem on the [Issues page](https://github.com/runiiii60/Demeo-Mods/issues), with the mode’s `.json` file and `LogOutput.log`.
+Report a problem on the [Issues page](https://github.com/runiiii60/Demeo-Mods/issues), with the ruleset’s `.json` file and `LogOutput.log`.
